@@ -26,12 +26,13 @@ The drawing style and the way pages pass are approved. Do not change them.
 - **The API key** stays in the device's secure storage, never in this public repo. Publishing the app would need a server.
 - **Drawings:** one shared collection. A story reuses what fits and adds what is missing. A "fix this" button takes a comment.
 - **Voices:** synthetic by default. Any line can be replaced by a recording, in one language or in all.
+  Recordings stay on the device. Sharing a story leaves them out; including them must be a parent's choice (not built yet).
 - **Kids:** at first they only watch.
 
 ## Order
 
-1. **Shelf** with saved stories, and Teseo in three languages.
-2. **Record a voice** on any line. The first use: a child's roar for the wolf, or the Minotaur's "¡Muuuuu!".
+1. **Shelf** with saved stories, and Teseo in three languages. *Done, tried on the tablet.*
+2. **Record a voice** on any line. *Built.* The first use: a child's roar for the wolf, or the Minotaur's "¡Muuuuu!".
 3. **Text to story** with Claude. The first one: *Caperucita Roja*.
 4. **Customize characters:** copy and recolor; swap hair, clothes and objects; ask the model for a new piece.
    Also a character based on a photo of one of the kids: a drawn puppet in the style of the others, never the photo itself.

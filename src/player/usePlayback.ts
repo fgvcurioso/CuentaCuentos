@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, AppState, Easing } from 'react-native';
 import type { CompiledPage } from '../core/compile';
+import { lineId } from '../core/recordings';
 import { inLanguage } from '../core/text';
 import type { Page, Story } from '../core/types';
 import { nativeDriver } from './native';
@@ -45,7 +46,7 @@ export function usePlayback(story: Story, page: Page, compiled: CompiledPage, sp
       toValue: end, duration: Math.max(0, end - from) * 1000, easing: Easing.linear, useNativeDriver: nativeDriver, isInteraction: false,
     });
     motion.start(({ finished: whole }) => { if (whole) finished(); });
-    if (speaker) silence = speaker.say({ text: inLanguage(line.text, language), voice: story.voices[line.speaker]!, language }, finished);
+    if (speaker) silence = speaker.say({ id: lineId(story, page, line), text: inLanguage(line.text, language), voice: story.voices[line.speaker]!, language }, finished);
 
     cancel.current = () => {
       if (!live) return;
@@ -83,5 +84,15 @@ export function usePlayback(story: Story, page: Page, compiled: CompiledPage, sp
   }, [compiled, page, run]);
   const replay = useCallback(() => run(0, 0), [run]);
 
-  return { clock, beat, status, pause, resume, advance, replay };
+  /** Stops at the beginning of a beat, without playing it. */
+  const hold = useCallback((index: number) => {
+    cancel.current();
+    const time = compiled.beats[index]!.start;
+    position.current = { beat: index, time };
+    clock.setValue(time);
+    setBeat(index);
+    setStatus('paused');
+  }, [clock, compiled]);
+
+  return { clock, beat, status, pause, resume, advance, replay, hold };
 }

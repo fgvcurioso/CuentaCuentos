@@ -15,7 +15,19 @@
       },
       "predictiveBackGestureEnabled": false
     },
-    "web": { "favicon": "./assets/icon.png", "output": "single" },
-    "plugins": ["expo-font"]
+    "web": {
+      "favicon": "./assets/icon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "CuentaCuentos records the voices for your stories.",
+          "enableBackgroundPlayback": false
+        }
+      ]
+    ]
   }
 }

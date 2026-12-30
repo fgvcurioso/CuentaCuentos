@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Animated, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Animated, BackHandler, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { compilePage } from '../core/compile';
 import { inLanguage, storyLanguage } from '../core/text';
 import type { Book } from '../core/types';
@@ -50,6 +50,7 @@ export function Shelf({ shelf, width, height, onOpen }: Props) {
         <Text accessibilityRole="header" style={styles.brand}>CuentaCuentos</Text>
         <LanguageButton />
         <IconButton icon="plus" label={t.addStory} onPress={add} strong />
+        {Platform.OS === 'android' && <IconButton icon="exit" label={t.exit} onPress={() => BackHandler.exitApp()} />}
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
         {shelf.books.map(book => (

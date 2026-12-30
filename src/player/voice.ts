@@ -2,7 +2,13 @@ import * as Speech from 'expo-speech';
 import { speakingSeconds } from '../core/compile';
 import type { Voice } from '../core/types';
 
-export interface Line { text: string; voice: Voice; language: string }
+export interface Line {
+  /** See lineId. */
+  id: string;
+  text: string;
+  voice: Voice;
+  language: string;
+}
 
 /** Which accent to prefer in each language. */
 const ACCENTS: Record<string, string[]> = {
