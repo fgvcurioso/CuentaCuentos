@@ -19,6 +19,7 @@ voice for it in the device's text-to-speech settings. The APK is signed with Rea
 - Tap the page to pause and to go on.
 - The speaker button switches to the book: the voice is silent, and each tap tells the next line, so that you read aloud.
 - **EN / ES / FR** switches the language, and repeats the current line in the new one.
+- The microphone records your own voice for a line, in one language or in all. It is yellow on a line that has one.
 - The thread on the right shows the pages. Tap a knot to open that page.
 
 ## Add a story
@@ -27,6 +28,12 @@ Tap **+** on the shelf and choose a `.cuento` file. The arrow under a cover shar
 another device. `npm run books` writes one for every story in `stories/` and `examples/` into `build/`.
 
 A file is checked completely before it reaches the shelf (`src/core/book.ts`).
+
+## Recorded voices
+
+They stay in the app's own folder on the device, and a shared `.cuento` file does not include them. Removing a story
+from the shelf deletes them; so does uninstalling the app. A recording belongs to the words of its line
+(`src/core/recordings.ts`), so it survives new versions of a story as long as the line says the same.
 
 ## Run it from the code
 
@@ -43,7 +50,7 @@ npm test
 | `stories/<id>/story.json` | One story: pages, panels, lines and movement. Data only. |
 | `library/` | Drawings that any story can use: characters, props, backdrops. |
 | `examples/` | Stories that do not come with the app, to try adding one. |
-| `src/shelf/` | Reads and writes the stories saved on the device. |
+| `src/shelf/` | Reads and writes the stories and the recorded voices on the device. |
 | `src/core/` | The story format, the actions, and the compiler from beats to keyframes. No React. |
 | `src/player/` | Draws a compiled page, runs its clock and speaks its lines. |
 | `src/ui/` | Shelf, reader and buttons. |

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { bookOf, readBook } from '../core/book';
 import type { Book } from '../core/types';
 import { library, stories } from '../generated/content';
+import { deleteRecordings } from './recordings';
 import { pickBook, removeBook, saveBook, savedBooks, shareBook } from './storage';
 
 export interface ShelfBook extends Book { builtIn: boolean }
@@ -47,6 +48,7 @@ export function useShelf() {
   const remove = useCallback(async (id: string) => {
     await removeBook(id);
     setSaved(all => all.filter(b => b.story.id !== id));
+    await deleteRecordings(id).catch(e => console.warn('Could not delete the recordings', e));
   }, []);
 
   // Only the book itself: anything extra would make another device refuse the file.
