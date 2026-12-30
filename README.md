@@ -3,21 +3,30 @@
 Animated, narrated storybooks for Android: comic pages whose characters move and speak.
 Expo (React Native), TypeScript. No account, no server.
 
-The first story is *Ariadna, Teseo y el Minotauro*, in five pages.
+The first story is *Ariadna, Teseo y el Minotauro*, in five pages and three languages: English, Spanish and French.
+Where the project is going: [docs/PLAN.md](docs/PLAN.md).
 
 ## Install it on Android
 
 Every push to `main` builds an APK. On the phone, open
 <https://github.com/fgvcurioso/CuentaCuentos/releases/download/android/cuentacuentos.apk>, then open the file.
 
-The voice is the phone's own text-to-speech. If it does not speak Spanish, install a Spanish voice in the phone's
-text-to-speech settings. The APK is signed with React Native's public debug key, which is fine for personal use.
+The voice is the phone's own text-to-speech. If one of the languages stays silent, install a
+voice for it in the device's text-to-speech settings. The APK is signed with React Native's public debug key, which is fine for personal use.
 
 ## Watch a story
 
 - Tap the page to pause and to go on.
 - The speaker button switches to the book: the voice is silent, and each tap tells the next line, so that you read aloud.
+- **EN / ES / FR** switches the language, and repeats the current line in the new one.
 - The thread on the right shows the pages. Tap a knot to open that page.
+
+## Add a story
+
+Tap **+** on the shelf and choose a `.cuento` file. The arrow under a cover shares a story as such a file, for
+another device. `npm run books` writes one for every story in `stories/` and `examples/` into `build/`.
+
+A file is checked completely before it reaches the shelf (`src/core/book.ts`).
 
 ## Run it from the code
 
@@ -33,6 +42,8 @@ npm test
 | --- | --- |
 | `stories/<id>/story.json` | One story: pages, panels, lines and movement. Data only. |
 | `library/` | Drawings that any story can use: characters, props, backdrops. |
+| `examples/` | Stories that do not come with the app, to try adding one. |
+| `src/shelf/` | Reads and writes the stories saved on the device. |
 | `src/core/` | The story format, the actions, and the compiler from beats to keyframes. No React. |
 | `src/player/` | Draws a compiled page, runs its clock and speaks its lines. |
 | `src/ui/` | Shelf, reader and buttons. |
@@ -48,7 +59,7 @@ The stage is 1600 x 900 units, and the bottom 134 belong to the caption. `src/co
 ```json
 {
   "speaker": "ariadna",
-  "text": "¡Lo lograste!",
+  "text": { "es": "¡Lo lograste!", "en": "You did it!", "fr": "Tu as réussi !" },
   "show": ["abrazo"],
   "bubble": { "panel": "abrazo", "x": 215, "y": 130, "width": 360 },
   "moves": [
@@ -59,6 +70,7 @@ The stage is 1600 x 900 units, and the bottom 134 belong to the caption. `src/co
 }
 ```
 
+- `text` has one version for each of the story's `languages`. A plain string is the same in all of them.
 - `show` reveals panels. `bubble` puts the line in a speech bubble; without it, the line is the caption.
 - `target` is an element, a part of one (`teseo.armF`) or a panel's camera (`panel:abrazo`).
 - Move with `x`, `y`, `dx`, `dy`, `rotate`, `scale`, `opacity`, `reveal`, `face`, or a ready-made `act`:
@@ -80,6 +92,11 @@ To move its parts separately, make every top-level shape a `<g id="...">` and ad
   "loops": [{ "part": "body", "prop": "scaleY", "amount": 0.012, "period": 3 }]
 }
 ```
+
+People start with `"skeleton": "person"` instead, and list only their extra parts. They must be drawn with the same size
+and joints as `teseo.svg`, so that hair, clothes and objects can be exchanged between them.
+
+`"colors": { "cape": "#D0402F" }` names a color of the drawing. A story can then replace it: `"colors": { "cape": "#2F9E5F" }`.
 
 `anchor` is the point that `x` and `y` place, usually the feet. Draw characters facing right.
 The actions look for parts called `head`, `body`, `armF`, `armB`, `legF` and `legB` (front and back).

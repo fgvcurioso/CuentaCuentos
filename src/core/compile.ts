@@ -1,4 +1,5 @@
 import { acts, type Step } from './acts';
+import { versions } from './text';
 import type { Ease, Library, Move, Page, Panel } from './types';
 
 /** Keyframes on the page clock, ready for an interpolation. */
@@ -129,7 +130,11 @@ export function buildTrack(steps: Step[], rest: number, label = 'track'): Track 
 
 const REST: Record<Prop, number> = { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1, reveal: 1, face: 1 };
 
-/** Turns the beats of a page into one timeline. Throws a StoryError that names what is wrong. */
+/**
+ * The timeline is the same in every language, so that the language can change in the middle of a page.
+ * Longer translations are no problem: a beat also waits for its voice.
+ *
+ * Turns the beats of a page into one timeline. Throws a StoryError that names what is wrong. */
 export function compilePage(page: Page, library: Library): CompiledPage {
   const known = targetsOf(page.panels, library);
   const rest: Rest = (target, prop) => known.get(target)?.[prop] ?? REST[prop];
@@ -148,7 +153,7 @@ export function compilePage(page: Page, library: Library): CompiledPage {
       mine.push({ target, prop: 'opacity', at: clock, for: 0.5, ease: 'out', to: 1 });
     }
     if (beat.bubble && !known.has(`panel:${beat.bubble.panel}`)) throw new StoryError(`There is no panel called "${beat.bubble.panel}"`);
-    const end = Math.max(clock + (beat.seconds ?? speakingSeconds(beat.text)), ...mine.map(s => s.at + s.for));
+    const end = Math.max(clock + (beat.seconds ?? Math.min(...versions(beat.text).map(speakingSeconds))), ...mine.map(s => s.at + s.for));
     steps.push(...mine);
     beats.push({ start: clock, end });
     clock = end;

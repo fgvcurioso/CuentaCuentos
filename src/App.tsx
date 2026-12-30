@@ -7,7 +7,9 @@ import { StatusBar } from 'expo-status-bar';
 import { useCallback, useState } from 'react';
 import { useWindowDimensions, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
-import type { Story } from './core/types';
+import type { Book } from './core/types';
+import { useShelf } from './shelf/useShelf';
+import { LanguageProvider } from './ui/language';
 import { Reader } from './ui/Reader';
 import { Shelf } from './ui/Shelf';
 import { palette } from './ui/theme';
@@ -18,7 +20,7 @@ export default function App() {
     <SafeAreaProvider style={{ backgroundColor: palette.night }}>
       <StatusBar hidden />
       <NavigationBar hidden />
-      {(loaded || error) && <Screens />}
+      {(loaded || error) && <LanguageProvider><Screens /></LanguageProvider>}
     </SafeAreaProvider>
   );
 }
@@ -26,13 +28,14 @@ export default function App() {
 function Screens() {
   const window = useWindowDimensions();
   const inset = useSafeAreaInsets();
-  const [story, setStory] = useState<Story | null>(null);
-  const close = useCallback(() => setStory(null), []);
+  const shelf = useShelf();
+  const [open, setOpen] = useState<Book | null>(null);
+  const close = useCallback(() => setOpen(null), []);
   const width = window.width - inset.left - inset.right;
   const height = window.height - inset.top - inset.bottom;
   return (
     <View style={{ flex: 1, paddingLeft: inset.left, paddingRight: inset.right, paddingTop: inset.top, paddingBottom: inset.bottom }}>
-      {story ? <Reader story={story} width={width} height={height} onClose={close} /> : <Shelf height={height} onOpen={setStory} />}
+      {open ? <Reader book={open} width={width} height={height} onClose={close} /> : <Shelf shelf={shelf} width={width} height={height} onOpen={setOpen} />}
     </View>
   );
 }

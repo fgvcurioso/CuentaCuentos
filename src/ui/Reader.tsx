@@ -2,8 +2,8 @@ import { useKeepAwake } from 'expo-keep-awake';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, BackHandler, Pressable, StyleSheet, Text, View } from 'react-native';
 import { compilePage } from '../core/compile';
-import { STAGE, type Page, type Story } from '../core/types';
-import { library } from '../generated/content';
+import { inLanguage, storyLanguage } from '../core/text';
+import { STAGE, type Book, type Page } from '../core/types';
 import { LoopClocks } from '../player/loops';
 import { nativeDriver } from '../player/native';
 import { PanelView } from '../player/PanelView';
@@ -12,14 +12,16 @@ import { usePlayback } from '../player/usePlayback';
 import { phoneSpeaker } from '../player/voice';
 import { Bubble } from './Bubble';
 import { Icon, IconButton } from './IconButton';
+import { useLanguage } from './language';
+import { LanguageButton } from './LanguageButton';
 import { fonts, palette } from './theme';
 import { Thread } from './Thread';
 
 export const RAIL = 72;
 
-interface Props { story: Story; width: number; height: number; onClose: () => void }
+interface Props { book: Book; width: number; height: number; onClose: () => void }
 
-export function Reader({ story, width, height, onClose }: Props) {
+export function Reader({ book, width, height, onClose }: Props) {
   useKeepAwake();
   const [index, setIndex] = useState(0);
   const [aloud, setAloud] = useState(true);
@@ -27,10 +29,10 @@ export function Reader({ story, width, height, onClose }: Props) {
     const back = BackHandler.addEventListener('hardwareBackPress', () => { onClose(); return true; });
     return () => back.remove();
   }, [onClose]);
-  const page = story.pages[index]!;
+  const page = book.story.pages[index]!;
   return (
     <PageScreen
-      key={page.id} story={story} page={page} index={index} aloud={aloud} width={width} height={height}
+      key={page.id} book={book} page={page} index={index} aloud={aloud} width={width} height={height}
       onAloud={() => setAloud(a => !a)} onSelect={setIndex} onClose={onClose}
     />
   );
@@ -44,9 +46,12 @@ interface PageProps extends Props {
   onSelect: (page: number) => void;
 }
 
-function PageScreen({ story, page, index, aloud, width, height, onAloud, onSelect, onClose }: PageProps) {
-  const compiled = useMemo(() => compilePage(page, library), [page]);
-  const { clock, beat, status, pause, resume, advance, replay } = usePlayback(story, page, compiled, aloud ? phoneSpeaker : null);
+function PageScreen({ book, page, index, aloud, width, height, onAloud, onSelect, onClose }: PageProps) {
+  const { story, art } = book;
+  const { language: wanted, t } = useLanguage();
+  const language = storyLanguage(story.languages, wanted);
+  const compiled = useMemo(() => compilePage(page, art), [page, art]);
+  const { clock, beat, status, pause, resume, advance, replay } = usePlayback(story, page, compiled, aloud ? phoneSpeaker : null, language);
   const [loops] = useState(() => new LoopClocks());
   useEffect(() => { loops.start(); return () => loops.stop(); }, [loops]);
 
@@ -54,22 +59,24 @@ function PageScreen({ story, page, index, aloud, width, height, onAloud, onSelec
   useEffect(() => { Animated.timing(arrive, { toValue: 1, duration: 260, useNativeDriver: nativeDriver }).start(); }, [arrive]);
 
   const scale = Math.min((width - RAIL * 2) / STAGE.width, height / STAGE.height);
-  const scene = useMemo(() => ({ library, tracks: compiled.tracks, clock, loops, scale }), [compiled, clock, loops, scale]);
+  const scene = useMemo(() => ({ library: art, tracks: compiled.tracks, clock, loops, language, scale }), [art, compiled, clock, loops, language, scale]);
 
   const line = page.beats[beat]!;
+  const text = inLanguage(line.text, language);
   const speaker = story.voices[line.speaker]!;
   const bubblePanel = line.bubble && page.panels.find(p => p.id === line.bubble!.panel);
   const last = index === story.pages.length - 1;
   const onStage = { playing: aloud ? pause : advance, paused: resume, waiting: advance, done: replay }[status];
-  const hint = { playing: 'Pausar', paused: 'Seguir', waiting: 'Seguir', done: 'Repetir la página' }[status];
+  const hint = { playing: aloud ? t.pause : t.goOn, paused: t.goOn, waiting: t.goOn, done: t.repeatPage }[status];
 
   return (
     <View style={styles.screen}>
       <View style={styles.rail}>
-        <IconButton icon="home" label="Volver a los cuentos" onPress={onClose} />
-        <IconButton icon={aloud ? 'voice' : 'read'} label={aloud ? 'Lee la voz. Cambiar a leer yo' : 'Leo yo. Cambiar a la voz'} onPress={onAloud} />
+        <IconButton icon="home" label={t.backToShelf} onPress={onClose} />
+        <IconButton icon={aloud ? 'voice' : 'read'} label={aloud ? t.voiceReads : t.iRead} onPress={onAloud} />
+        <LanguageButton among={story.languages} />
         <IconButton icon={status === 'playing' && aloud ? 'pause' : status === 'done' ? 'replay' : 'play'} label={hint} onPress={onStage} />
-        <IconButton icon="back" label="Página anterior" disabled={index === 0} onPress={() => onSelect(index - 1)} />
+        <IconButton icon="back" label={t.previousPage} disabled={index === 0} onPress={() => onSelect(index - 1)} />
       </View>
 
       <Pressable accessible={false} onPress={onStage}>
@@ -86,11 +93,11 @@ function PageScreen({ story, page, index, aloud, width, height, onAloud, onSelec
           <SceneProvider value={scene}>
             {page.panels.map(p => <PanelView key={p.id} panel={p} />)}
           </SceneProvider>
-          {line.bubble && bubblePanel && <Bubble key={beat} bubble={line.bubble} panel={bubblePanel} text={line.text} scale={scale} />}
+          {line.bubble && bubblePanel && <Bubble key={beat} bubble={line.bubble} panel={bubblePanel} text={text} scale={scale} />}
           <View style={[styles.caption, { left: 24 * scale, right: 24 * scale, height: 134 * scale }]} accessibilityLiveRegion="polite">
             {line.bubble
-              ? <Text allowFontScaling={false} style={{ fontFamily: fonts.title, fontSize: 46 * scale, color: palette.inkSoft }}>{speaker.name}</Text>
-              : <Text allowFontScaling={false} style={{ fontFamily: fonts.read, fontSize: 40 * scale, lineHeight: 56 * scale, color: palette.ink, textAlign: 'center' }}>{line.text}</Text>}
+              ? <Text allowFontScaling={false} style={{ fontFamily: fonts.title, fontSize: 46 * scale, color: palette.inkSoft }}>{inLanguage(speaker.name, language)}</Text>
+              : <Text allowFontScaling={false} style={{ fontFamily: fonts.read, fontSize: 40 * scale, lineHeight: 56 * scale, color: palette.ink, textAlign: 'center' }}>{text}</Text>}
           </View>
           {status === 'paused' && (
             <View style={styles.veil}>
@@ -101,9 +108,9 @@ function PageScreen({ story, page, index, aloud, width, height, onAloud, onSelec
       </Pressable>
 
       <View style={styles.rail}>
-        <Thread titles={story.pages.map(p => p.title)} current={index} onSelect={onSelect} />
+        <Thread titles={story.pages.map(p => inLanguage(p.title, language))} label={t.page} current={index} onSelect={onSelect} />
         <IconButton
-          icon={last ? 'home' : 'next'} label={last ? 'Terminar' : 'Página siguiente'} strong={status === 'done'}
+          icon={last ? 'home' : 'next'} label={last ? t.finish : t.nextPage} strong={status === 'done'}
           onPress={() => (last ? onClose() : onSelect(index + 1))}
         />
       </View>

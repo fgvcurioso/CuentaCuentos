@@ -5,6 +5,9 @@
  */
 export const STAGE = { width: 1600, height: 900 } as const;
 
+/** Text in each language of the story, by language code. A plain string is the same in all of them. */
+export type Localized = string | Record<string, string>;
+
 export type Ease = 'linear' | 'in' | 'out' | 'inOut' | 'back';
 export type Face = 'left' | 'right';
 
@@ -27,8 +30,11 @@ export interface Element {
   id: string;
   /** Name of a drawing in library/. An element has either `art` or `text`. */
   art?: string;
-  text?: string;
+  text?: Localized;
+  /** Color of the text. */
   color?: string;
+  /** Replaces named colors of the drawing, such as `{ "cape": "#2F9E5F" }`. */
+  colors?: Record<string, string>;
   x: number;
   y: number;
   /** Height of the drawing, or font size of the text. */
@@ -93,7 +99,7 @@ export interface Bubble {
 export interface Beat {
   /** A key of Story.voices. */
   speaker: string;
-  text: string;
+  text: Localized;
   /** Minimum length. The beat also waits for the voice and the moves. */
   seconds?: number;
   bubble?: Bubble;
@@ -104,22 +110,23 @@ export interface Beat {
 
 export interface Page {
   id: string;
-  title: string;
+  title: Localized;
   panels: Panel[];
   beats: Beat[];
 }
 
 export interface Voice {
-  name: string;
+  name: Localized;
   pitch: number;
   rate: number;
 }
 
 export interface Story {
+  /** Lowercase letters, digits and dashes. */
   id: string;
-  title: string;
-  subtitle: string;
-  /** Voice locales in order of preference. */
+  title: Localized;
+  subtitle: Localized;
+  /** Language codes that every text has. The first is the original. */
   languages: string[];
   narrator: string;
   voices: Record<string, Voice>;
@@ -129,6 +136,7 @@ export interface Story {
 
 export interface ArtPart {
   id: string;
+  /** SVG. A named color is written as its name in braces. */
   xml: string;
   /** x, y, width, height inside the drawing. */
   box: [number, number, number, number];
@@ -144,6 +152,15 @@ export interface Art {
   anchor: [number, number];
   parts: ArtPart[];
   loops: Loop[];
+  /** Named colors and their usual values. */
+  colors: Record<string, string>;
 }
 
 export type Library = Record<string, Art>;
+
+/** A story with the drawings it uses: everything needed to play it anywhere. */
+export interface Book {
+  format: 1;
+  story: Story;
+  art: Library;
+}

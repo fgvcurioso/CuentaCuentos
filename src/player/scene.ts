@@ -10,6 +10,7 @@ export interface Scene {
   tracks: Tracks;
   clock: Animated.Value;
   loops: LoopClocks;
+  language: string;
   /** Pixels per stage unit. */
   scale: number;
 }

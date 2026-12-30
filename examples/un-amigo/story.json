@@ -1,0 +1,178 @@
+{
+  "title": {"es": "Un amigo para el Minotauro", "en": "A friend for the Minotaur", "fr": "Un ami pour le Minotaure"},
+  "subtitle": {"es": "Un cuento muy corto", "en": "A very short story", "fr": "Un tout petit conte"},
+  "languages": ["es", "en", "fr"],
+  "narrator": "narrador",
+  "voices": {
+    "narrador": {
+      "name": {"es": "Narrador", "en": "Narrator", "fr": "Narrateur"},
+      "pitch": 1,
+      "rate": 0.92
+    },
+    "ariadna": {
+      "name": {"es": "Ariadna", "en": "Ariadne", "fr": "Ariane"},
+      "pitch": 1.35,
+      "rate": 1
+    },
+    "minotauro": {
+      "name": {"es": "Minotauro", "en": "Minotaur", "fr": "Minotaure"},
+      "pitch": 0.5,
+      "rate": 0.85
+    }
+  },
+  "cover": {
+    "id": "portada",
+    "rect": [0, 0, 1240, 560],
+    "color": "#F29C8E",
+    "backdrop": "rayos",
+    "elements": [
+      {"id": "c-mino", "art": "minotauro", "x": 400, "y": 535, "height": 470},
+      {
+        "id": "c-ari",
+        "art": "ariadna",
+        "x": 860,
+        "y": 535,
+        "height": 420,
+        "face": "left",
+        "pose": {"armF": -60}
+      },
+      {"id": "c-ovillo", "art": "ovillo", "x": 760, "y": 390, "height": 70}
+    ]
+  },
+  "pages": [
+    {
+      "id": "solo",
+      "title": {"es": "Un día aburrido", "en": "A boring day", "fr": "Une journée ennuyeuse"},
+      "panels": [
+        {
+          "id": "casa",
+          "rect": [24, 24, 1552, 736],
+          "backdrop": "pasillo",
+          "backdropAt": {"x": 776, "y": 330, "height": 900},
+          "elements": [
+            {"id": "t1", "art": "antorcha", "x": 400, "y": 300, "height": 220},
+            {"id": "t2", "art": "antorcha", "x": 1160, "y": 300, "height": 220},
+            {"id": "mino", "art": "minotauro", "x": 420, "y": 690, "height": 470},
+            {"id": "ovillo", "art": "ovillo", "x": 1640, "y": 640, "height": 100}
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "speaker": "narrador",
+          "text": {
+            "es": "El Minotauro vivía solo en su laberinto, y siempre estaba aburrido.",
+            "en": "The Minotaur lived alone in his labyrinth, and he was always bored.",
+            "fr": "Le Minotaure vivait seul dans son labyrinthe, et il s’ennuyait toujours."
+          },
+          "moves": [
+            {"target": "mino", "act": "walk", "for": 3, "x": 1000},
+            {"target": "mino", "act": "walk", "at": 3.2, "for": 1.6, "x": 700, "face": "left"}
+          ]
+        },
+        {
+          "speaker": "minotauro",
+          "text": {"es": "Nadie quiere jugar conmigo…", "en": "Nobody wants to play with me…", "fr": "Personne ne veut jouer avec moi…"},
+          "bubble": {"panel": "casa", "x": 690, "y": 205, "width": 560},
+          "moves": [
+            {"target": "mino", "act": "nod", "for": 2}
+          ]
+        },
+        {
+          "speaker": "narrador",
+          "text": {"es": "De pronto, algo redondo entró rodando.", "en": "Suddenly, something round came rolling in.", "fr": "Soudain, quelque chose de rond arriva en roulant."},
+          "moves": [
+            {"target": "ovillo", "at": 0.5, "for": 2.4, "x": 960, "rotate": -720, "ease": "out"},
+            {"target": "mino", "at": 1.2, "for": 0.1, "face": "right"},
+            {"target": "mino", "act": "jump", "at": 2.6, "for": 0.6, "amount": 50}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "juntos",
+      "title": {"es": "Una amiga", "en": "A friend", "fr": "Une amie"},
+      "panels": [
+        {
+          "id": "llega",
+          "rect": [24, 24, 760, 736],
+          "backdrop": "pasillo",
+          "backdropAt": {"x": 380, "y": 330, "height": 900},
+          "elements": [
+            {"id": "ari", "art": "ariadna", "x": 900, "y": 690, "height": 430, "face": "left"},
+            {"id": "mino2", "art": "minotauro", "x": 230, "y": 690, "height": 450}
+          ]
+        },
+        {
+          "id": "juego",
+          "rect": [808, 24, 768, 736],
+          "color": "#7CC6D6",
+          "backdrop": "rayos",
+          "elements": [
+            {"id": "mino3", "art": "minotauro", "x": 210, "y": 690, "height": 450},
+            {
+              "id": "ari3",
+              "art": "ariadna",
+              "x": 590,
+              "y": 690,
+              "height": 420,
+              "face": "left",
+              "colors": {"dress": "#2F9E5F", "dressShade": "#1F7544"}
+            },
+            {"id": "ovillo3", "art": "ovillo", "x": 320, "y": 420, "height": 90},
+            {
+              "id": "fin",
+              "text": {"es": "Fin", "en": "The End", "fr": "Fin"},
+              "x": 384,
+              "y": 120,
+              "height": 120,
+              "scale": 0,
+              "rotate": -4
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "speaker": "ariadna",
+          "text": {
+            "es": "¡Hola! ¿Me devuelves mi ovillo? Si quieres, jugamos juntos.",
+            "en": "Hello! Can I have my ball back? We can play together if you like.",
+            "fr": "Bonjour ! Tu me rends ma pelote ? Si tu veux, on joue ensemble."
+          },
+          "bubble": {"panel": "llega", "x": 520, "y": 250, "width": 600, "shift": -90},
+          "moves": [
+            {"target": "ari", "act": "walk", "for": 1.6, "x": 560},
+            {"target": "ari", "act": "wave", "at": 1.7, "for": 2.2}
+          ]
+        },
+        {
+          "speaker": "minotauro",
+          "text": {"es": "¿Conmigo? ¡Muuu, sí!", "en": "With me? Moooo, yes!", "fr": "Avec moi ? Meuh, oui !"},
+          "bubble": {"panel": "llega", "x": 240, "y": 215, "width": 420, "shift": 20},
+          "moves": [
+            {"target": "mino2", "act": "jump", "at": 0.3, "for": 0.6, "amount": 40},
+            {"target": "mino2", "act": "jump", "at": 1, "for": 0.6, "amount": 40}
+          ]
+        },
+        {
+          "speaker": "narrador",
+          "text": {
+            "es": "Desde ese día, jugaron juntos todas las tardes.",
+            "en": "From that day on, they played together every afternoon.",
+            "fr": "Depuis ce jour, ils jouèrent ensemble tous les après-midis."
+          },
+          "show": ["juego"],
+          "moves": [
+            {"target": "mino3.armF", "for": 0.5, "rotate": -80},
+            {"target": "ovillo3", "at": 0.6, "for": 1, "x": 480, "ease": "linear"},
+            {"target": "ovillo3", "act": "jump", "at": 1.7, "for": 1, "x": 320, "amount": 140},
+            {"target": "ovillo3", "act": "jump", "at": 2.8, "for": 1, "x": 480, "amount": 140},
+            {"target": "ari3.armF", "at": 0.8, "for": 0.5, "rotate": -80},
+            {"target": "fin", "act": "pop", "at": 3.2, "for": 0.6}
+          ]
+        }
+      ]
+    }
+  ]
+}
