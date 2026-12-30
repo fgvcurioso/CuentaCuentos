@@ -1,96 +1,16 @@
 {
-  "anchor": [
-    200,
-    578
-  ],
+  "skeleton": "person",
+  "colors": {"skin": "#E5A271", "hair": "#6B3A22", "tunic": "#FBF3DF", "trim": "#2F7FB8", "cape": "#D0402F", "capeShade": "#A32C22", "gold": "#E0A92E", "leather": "#8A4B2A"},
   "parts": {
-    "cape": {
-      "pivot": [
-        200,
-        270
-      ],
-      "parent": "body"
-    },
-    "armB": {
-      "pivot": [
-        246,
-        294
-      ],
-      "parent": "body"
-    },
-    "legB": {
-      "pivot": [
-        226,
-        430
-      ]
-    },
-    "legF": {
-      "pivot": [
-        176,
-        430
-      ]
-    },
-    "body": {
-      "pivot": [
-        200,
-        470
-      ]
-    },
-    "head": {
-      "pivot": [
-        204,
-        250
-      ],
-      "parent": "body"
-    },
-    "eyes": {
-      "pivot": [
-        234,
-        178
-      ],
-      "parent": "head"
-    },
-    "armF": {
-      "pivot": [
-        152,
-        296
-      ],
-      "parent": "body"
-    },
     "espada": {
-      "pivot": [
-        126,
-        398
-      ],
+      "pivot": [126, 398],
       "parent": "armF"
     }
   },
   "loops": [
-    {
-      "part": "body",
-      "prop": "scaleY",
-      "amount": 0.012,
-      "period": 3
-    },
-    {
-      "part": "head",
-      "prop": "rotate",
-      "amount": 1.6,
-      "period": 4
-    },
-    {
-      "part": "eyes",
-      "prop": "scaleY",
-      "amount": 0.92,
-      "period": 4.2,
-      "phase": 0.2,
-      "wave": "blink"
-    },
-    {
-      "part": "cape",
-      "prop": "rotate",
-      "amount": 2.5,
-      "period": 3.4
-    }
+    {"part": "body", "prop": "scaleY", "amount": 0.012, "period": 3},
+    {"part": "head", "prop": "rotate", "amount": 1.6, "period": 4},
+    {"part": "eyes", "prop": "scaleY", "amount": 0.92, "period": 4.2, "phase": 0.2, "wave": "blink"},
+    {"part": "cape", "prop": "rotate", "amount": 2.5, "period": 3.4}
   ]
 }

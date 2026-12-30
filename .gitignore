@@ -42,3 +42,4 @@ yarn-error.*
 
 # built from stories/ and library/ by npm run stories
 /src/generated/
+/build/

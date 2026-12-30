@@ -5,8 +5,8 @@ import type { Library, Move, Page } from '../src/core/types';
 
 const part = (id: string, parent?: string) => ({ id, xml: '', box: [0, 0, 1, 1] as [number, number, number, number], pivot: [0, 0] as [number, number], parent });
 const library: Library = {
-  hero: { id: 'hero', width: 100, height: 200, anchor: [50, 200], loops: [], parts: [part('body'), part('legF'), part('legB'), part('armF', 'body')] },
-  ball: { id: 'ball', width: 10, height: 10, anchor: [5, 5], loops: [], parts: [part('all')] },
+  hero: { id: 'hero', width: 100, height: 200, anchor: [50, 200], loops: [], colors: {}, parts: [part('body'), part('legF'), part('legB'), part('armF', 'body')] },
+  ball: { id: 'ball', width: 10, height: 10, anchor: [5, 5], loops: [], colors: {}, parts: [part('all')] },
 };
 const page = (...moves: Move[]): Page => ({
   id: 'p', title: '',

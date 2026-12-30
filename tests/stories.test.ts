@@ -3,12 +3,13 @@ import { test } from 'node:test';
 import { compilePage } from '../src/core/compile';
 import { STAGE } from '../src/core/types';
 import { validateStory } from '../src/core/validate';
+import { inLanguage } from '../src/core/text';
 import { readArt, readLibrary, readStories } from '../tools/build-stories';
 
 const library = readLibrary();
 const CAPTION_TOP = STAGE.height - 134;
 
-for (const story of readStories()) {
+for (const story of [...readStories(), ...readStories('examples')]) {
   test(`${story.id}: nothing is broken`, () => assert.deepEqual(validateStory(story, library), []));
 
   test(`${story.id}: panels stay on the page, clear of the caption and each other`, () => {
@@ -23,13 +24,20 @@ for (const story of readStories()) {
   });
 
   test(`${story.id}: speech bubbles stay on the page`, () => {
-    for (const page of story.pages) for (const { bubble, text } of page.beats) {
+    for (const page of story.pages) for (const { bubble, text: all } of page.beats) for (const language of story.languages) {
       if (!bubble) continue;
+      const text = inLanguage(all, language);
       const panel = page.panels.find(p => p.id === bubble.panel)!;
       const left = panel.rect[0] + bubble.x - bubble.width / 2 + (bubble.shift ?? 0);
       const lines = Math.ceil((text.length * 21) / (bubble.width - 64));
       assert.ok(left >= 0 && left + bubble.width <= STAGE.width, `"${text}" is off to the side`);
       assert.ok(panel.rect[1] + bubble.y - 78 - lines * 47 >= 0, `"${text}" is cut off at the top`);
+    }
+  });
+
+  test(`${story.id}: captions fit on two lines in every language`, () => {
+    for (const page of story.pages) for (const { bubble, text } of page.beats) for (const language of story.languages) {
+      if (!bubble) assert.ok(inLanguage(text, language).length <= 145, inLanguage(text, language));
     }
   });
 

@@ -1,0 +1,38 @@
+{
+  "anchor": [200, 578],
+  "parts": {
+    "cape": {
+      "pivot": [200, 270],
+      "parent": "body"
+    },
+    "armB": {
+      "pivot": [246, 294],
+      "parent": "body"
+    },
+    "legB": {
+      "pivot": [226, 430]
+    },
+    "legF": {
+      "pivot": [176, 430]
+    },
+    "body": {
+      "pivot": [200, 470]
+    },
+    "head": {
+      "pivot": [204, 250],
+      "parent": "body"
+    },
+    "eyes": {
+      "pivot": [234, 178],
+      "parent": "head"
+    },
+    "armF": {
+      "pivot": [152, 296],
+      "parent": "body"
+    },
+    "hair": {
+      "pivot": [190, 170],
+      "parent": "head"
+    }
+  }
+}

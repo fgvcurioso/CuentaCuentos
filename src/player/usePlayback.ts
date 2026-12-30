@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, AppState, Easing } from 'react-native';
 import type { CompiledPage } from '../core/compile';
+import { inLanguage } from '../core/text';
 import type { Page, Story } from '../core/types';
 import { nativeDriver } from './native';
 import type { Speaker } from './voice';
@@ -11,7 +12,7 @@ export type Status = 'playing' | 'paused' | 'waiting' | 'done';
 const BREATH_MS = 350;
 
 /** Runs a page beat by beat. A beat ends when both its voice and its movement have ended. */
-export function usePlayback(story: Story, page: Page, compiled: CompiledPage, speaker: Speaker | null) {
+export function usePlayback(story: Story, page: Page, compiled: CompiledPage, speaker: Speaker | null, language: string) {
   const clock = useRef(new Animated.Value(0)).current;
   const [beat, setBeat] = useState(0);
   const [status, setStatus] = useState<Status>('playing');
@@ -44,7 +45,7 @@ export function usePlayback(story: Story, page: Page, compiled: CompiledPage, sp
       toValue: end, duration: Math.max(0, end - from) * 1000, easing: Easing.linear, useNativeDriver: nativeDriver, isInteraction: false,
     });
     motion.start(({ finished: whole }) => { if (whole) finished(); });
-    if (speaker) silence = speaker.say({ text: line.text, voice: story.voices[line.speaker]!, languages: story.languages }, finished);
+    if (speaker) silence = speaker.say({ text: inLanguage(line.text, language), voice: story.voices[line.speaker]!, language }, finished);
 
     cancel.current = () => {
       if (!live) return;
@@ -54,9 +55,9 @@ export function usePlayback(story: Story, page: Page, compiled: CompiledPage, sp
       silence();
       clearTimeout(gap);
     };
-  }, [clock, compiled, page, speaker, story]);
+  }, [clock, compiled, language, page, speaker, story]);
 
-  // Starts the page. Changing who reads repeats the current line.
+  // Starts the page. Changing who reads, or the language, repeats the current line.
   useEffect(() => {
     run(position.current.beat, position.current.time);
     return () => cancel.current();

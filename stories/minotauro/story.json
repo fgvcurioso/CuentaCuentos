@@ -1,14 +1,34 @@
 {
-  "title": "Ariadna, Teseo y el Minotauro",
-  "subtitle": "Un cuento de la antigua Grecia",
-  "languages": ["es-US", "es-MX", "es-ES"],
+  "title": {"es": "Ariadna, Teseo y el Minotauro", "en": "Ariadne, Theseus and the Minotaur", "fr": "Ariane, Thésée et le Minotaure"},
+  "subtitle": {"es": "Un cuento de la antigua Grecia", "en": "A tale from ancient Greece", "fr": "Un conte de la Grèce antique"},
+  "languages": ["es", "en", "fr"],
   "narrator": "narrador",
   "voices": {
-    "narrador": {"name": "Narrador", "pitch": 1.0, "rate": 0.92},
-    "ariadna": {"name": "Ariadna", "pitch": 1.35, "rate": 1.0},
-    "teseo": {"name": "Teseo", "pitch": 0.9, "rate": 1.05},
-    "minos": {"name": "Rey Minos", "pitch": 0.7, "rate": 0.9},
-    "minotauro": {"name": "Minotauro", "pitch": 0.5, "rate": 0.8}
+    "narrador": {
+      "name": {"es": "Narrador", "en": "Narrator", "fr": "Narrateur"},
+      "pitch": 1.0,
+      "rate": 0.92
+    },
+    "ariadna": {
+      "name": {"es": "Ariadna", "en": "Ariadne", "fr": "Ariane"},
+      "pitch": 1.35,
+      "rate": 1.0
+    },
+    "teseo": {
+      "name": {"es": "Teseo", "en": "Theseus", "fr": "Thésée"},
+      "pitch": 0.9,
+      "rate": 1.05
+    },
+    "minos": {
+      "name": {"es": "Rey Minos", "en": "King Minos", "fr": "Le roi Minos"},
+      "pitch": 0.7,
+      "rate": 0.9
+    },
+    "minotauro": {
+      "name": {"es": "Minotauro", "en": "Minotaur", "fr": "Minotaure"},
+      "pitch": 0.5,
+      "rate": 0.8
+    }
   },
   "cover": {
     "id": "portada",
@@ -39,7 +59,7 @@
   "pages": [
     {
       "id": "personajes",
-      "title": "Una isla con un secreto",
+      "title": {"es": "Una isla con un secreto", "en": "An island with a secret", "fr": "Une île avec un secret"},
       "panels": [
         {
           "id": "mar",
@@ -67,7 +87,15 @@
           "backdrop": "rayos",
           "elements": [
             {"id": "ariadna", "art": "ariadna", "x": 215, "y": 470, "height": 480},
-            {"id": "n-ariadna", "text": "Ariadna", "x": 385, "y": 290, "height": 62, "scale": 0, "rotate": -5}
+            {
+              "id": "n-ariadna",
+              "text": {"es": "Ariadna", "en": "Ariadne", "fr": "Ariane"},
+              "x": 385,
+              "y": 290,
+              "height": 62,
+              "scale": 0,
+              "rotate": -5
+            }
           ]
         },
         {
@@ -77,7 +105,15 @@
           "backdrop": "rayos",
           "elements": [
             {"id": "minotauro", "art": "minotauro", "x": 252, "y": 470, "height": 480},
-            {"id": "n-minotauro", "text": "Minotauro", "x": 262, "y": 294, "height": 62, "scale": 0, "rotate": 3}
+            {
+              "id": "n-minotauro",
+              "text": {"es": "Minotauro", "en": "Minotaur", "fr": "Minotaure"},
+              "x": 262,
+              "y": 294,
+              "height": 62,
+              "scale": 0,
+              "rotate": 3
+            }
           ]
         },
         {
@@ -94,21 +130,37 @@
               "height": 480,
               "pose": {"armF": -20}
             },
-            {"id": "n-teseo", "text": "Teseo", "x": 385, "y": 290, "height": 62, "scale": 0, "rotate": -4}
+            {
+              "id": "n-teseo",
+              "text": {"es": "Teseo", "en": "Theseus", "fr": "Thésée"},
+              "x": 385,
+              "y": 290,
+              "height": 62,
+              "scale": 0,
+              "rotate": -4
+            }
           ]
         }
       ],
       "beats": [
         {
           "speaker": "narrador",
-          "text": "Hace mucho, mucho tiempo, en medio del mar, había una isla llamada Creta.",
+          "text": {
+            "es": "Hace mucho, mucho tiempo, en medio del mar, había una isla llamada Creta.",
+            "en": "Long, long ago, in the middle of the sea, there was an island called Crete.",
+            "fr": "Il y a très, très longtemps, au milieu de la mer, il y avait une île appelée la Crète."
+          },
           "moves": [
             {"target": "panel:mar", "for": 6, "scale": 1.04}
           ]
         },
         {
           "speaker": "narrador",
-          "text": "Allí vivía Ariadna, una princesa muy lista que siempre tenía una buena idea.",
+          "text": {
+            "es": "Allí vivía Ariadna, una princesa muy lista que siempre tenía una buena idea.",
+            "en": "That was the home of Ariadne, a clever princess who always had a good idea.",
+            "fr": "C’est là que vivait Ariane, une princesse très maligne qui avait toujours une bonne idée."
+          },
           "show": ["r-ariadna"],
           "moves": [
             {"target": "ariadna", "act": "wave", "at": 0.5, "for": 2.6},
@@ -117,7 +169,11 @@
         },
         {
           "speaker": "narrador",
-          "text": "En la misma isla vivía el Minotauro, mitad hombre y mitad toro.",
+          "text": {
+            "es": "En la misma isla vivía el Minotauro, mitad hombre y mitad toro.",
+            "en": "On the same island lived the Minotaur, half man and half bull.",
+            "fr": "Sur la même île vivait le Minotaure, moitié homme, moitié taureau."
+          },
           "show": ["r-minotauro"],
           "moves": [
             {"target": "minotauro", "act": "nod", "at": 0.8, "for": 1.8},
@@ -126,7 +182,7 @@
         },
         {
           "speaker": "minotauro",
-          "text": "¡Muuuuu!",
+          "text": {"es": "¡Muuuuu!", "en": "Moooooo!", "fr": "Meuuuuh !"},
           "seconds": 2.2,
           "bubble": {"panel": "r-minotauro", "x": 330, "y": 62, "width": 330, "shift": -10},
           "moves": [
@@ -136,7 +192,11 @@
         },
         {
           "speaker": "narrador",
-          "text": "Y desde muy lejos, en un barco, llegaba Teseo, un joven muy valiente.",
+          "text": {
+            "es": "Y desde muy lejos, en un barco, llegaba Teseo, un joven muy valiente.",
+            "en": "And from far away, on a ship, came Theseus, a very brave young man.",
+            "fr": "Et de très loin, sur un bateau, arrivait Thésée, un jeune homme très courageux."
+          },
           "show": ["r-teseo"],
           "moves": [
             {"target": "vela-lejos", "for": 5.5, "dx": 440, "ease": "out"},
@@ -145,7 +205,7 @@
         },
         {
           "speaker": "teseo",
-          "text": "¡Yo no le tengo miedo a ningún monstruo!",
+          "text": {"es": "¡Yo no le tengo miedo a ningún monstruo!", "en": "I’m not afraid of any monster!", "fr": "Moi, je n’ai peur d’aucun monstre !"},
           "bubble": {"panel": "r-teseo", "x": 270, "y": 62, "width": 470, "shift": -14},
           "moves": [
             {"target": "teseo", "act": "slash", "at": 0.3, "for": 1.6, "dx": 12}
@@ -155,7 +215,7 @@
     },
     {
       "id": "laberinto",
-      "title": "El laberinto",
+      "title": {"es": "El laberinto", "en": "The labyrinth", "fr": "Le labyrinthe"},
       "panels": [
         {
           "id": "mapa",
@@ -207,7 +267,11 @@
       "beats": [
         {
           "speaker": "narrador",
-          "text": "El Minotauro estaba encerrado en un laberinto: una casa enorme, llena de pasillos que daban vueltas y vueltas.",
+          "text": {
+            "es": "El Minotauro estaba encerrado en un laberinto: una casa enorme, llena de pasillos que daban vueltas y vueltas.",
+            "en": "The Minotaur was locked inside a labyrinth: a huge house full of passages that twisted and turned.",
+            "fr": "Le Minotaure était enfermé dans un labyrinthe : une immense maison pleine de couloirs qui tournaient et tournaient."
+          },
           "moves": [
             {"target": "mino-mapa", "act": "walk", "for": 2.4, "x": 669},
             {"target": "mino-mapa", "act": "walk", "at": 2.6, "for": 2.4, "x": 329, "face": "left"},
@@ -216,7 +280,11 @@
         },
         {
           "speaker": "narrador",
-          "text": "Lo mandó construir el rey Minos, el papá de Ariadna.",
+          "text": {
+            "es": "Lo mandó construir el rey Minos, el papá de Ariadna.",
+            "en": "It was built for King Minos, Ariadne’s father.",
+            "fr": "C’est le roi Minos, le papa d’Ariane, qui l’avait fait construire."
+          },
           "show": ["trono"],
           "moves": [
             {"target": "minos", "act": "nod", "at": 0.8, "for": 1.8}
@@ -224,7 +292,11 @@
         },
         {
           "speaker": "minos",
-          "text": "¡Quien entra en mi laberinto nunca encuentra la salida! ¡Ja, ja, ja!",
+          "text": {
+            "es": "¡Quien entra en mi laberinto nunca encuentra la salida! ¡Ja, ja, ja!",
+            "en": "Whoever enters my labyrinth never finds the way out! Ha, ha, ha!",
+            "fr": "Celui qui entre dans mon labyrinthe ne trouve jamais la sortie ! Ha, ha, ha !"
+          },
           "bubble": {"panel": "trono", "x": 285, "y": 250, "width": 480, "shift": -180},
           "moves": [
             {"target": "minos.armB", "at": 0.2, "for": 0.5, "rotate": -70},
@@ -233,7 +305,11 @@
         },
         {
           "speaker": "narrador",
-          "text": "Teseo quería vencer al Minotauro. Pero ¿cómo iba a salir después de allí?",
+          "text": {
+            "es": "Teseo quería vencer al Minotauro. Pero ¿cómo iba a salir después de allí?",
+            "en": "Theseus wanted to defeat the Minotaur. But how would he get out again?",
+            "fr": "Thésée voulait vaincre le Minotaure. Mais comment allait-il ressortir de là ?"
+          },
           "show": ["plan"],
           "moves": [
             {"target": "teseo", "act": "walk", "for": 2, "x": 250},
@@ -245,7 +321,7 @@
     },
     {
       "id": "hilo",
-      "title": "El ovillo de hilo",
+      "title": {"es": "El ovillo de hilo", "en": "The ball of thread", "fr": "La pelote de fil"},
       "panels": [
         {
           "id": "noche",
@@ -296,7 +372,11 @@
       "beats": [
         {
           "speaker": "narrador",
-          "text": "Esa noche, Ariadna buscó a Teseo en secreto, junto a la puerta del laberinto.",
+          "text": {
+            "es": "Esa noche, Ariadna buscó a Teseo en secreto, junto a la puerta del laberinto.",
+            "en": "That night, Ariadne met Theseus in secret, by the door of the labyrinth.",
+            "fr": "Cette nuit-là, Ariane retrouva Thésée en secret, devant la porte du labyrinthe."
+          },
           "moves": [
             {"target": "ariadna", "act": "walk", "for": 3.6, "x": 250},
             {"target": "ovillo", "for": 3.6, "x": 276, "ease": "linear"}
@@ -304,7 +384,11 @@
         },
         {
           "speaker": "ariadna",
-          "text": "Toma este ovillo de hilo. Ata una punta a la puerta y no lo sueltes.",
+          "text": {
+            "es": "Toma este ovillo de hilo. Ata una punta a la puerta y no lo sueltes.",
+            "en": "Take this ball of thread. Tie one end to the door and don’t let go.",
+            "fr": "Prends cette pelote de fil. Attache un bout à la porte et ne la lâche pas."
+          },
           "bubble": {"panel": "noche", "x": 300, "y": 262, "width": 560, "shift": 20},
           "moves": [
             {"target": "ariadna.armF", "at": 0.6, "for": 0.6, "rotate": -88},
@@ -313,7 +397,11 @@
         },
         {
           "speaker": "teseo",
-          "text": "¡Claro! Para volver, solo tengo que seguir el hilo.",
+          "text": {
+            "es": "¡Claro! Para volver, solo tengo que seguir el hilo.",
+            "en": "Of course! To come back, I just have to follow the thread.",
+            "fr": "Bien sûr ! Pour revenir, je n’ai qu’à suivre le fil."
+          },
           "bubble": {"panel": "noche", "x": 560, "y": 262, "width": 560, "shift": 40},
           "moves": [
             {"target": "teseo.armF", "for": 0.6, "rotate": -70},
@@ -326,7 +414,11 @@
         },
         {
           "speaker": "narrador",
-          "text": "Y así, Teseo entró en el laberinto, paso a paso, dejando el hilo detrás de él.",
+          "text": {
+            "es": "Y así, Teseo entró en el laberinto, paso a paso, dejando el hilo detrás de él.",
+            "en": "And so Theseus went into the labyrinth, step by step, leaving the thread behind him.",
+            "fr": "Et Thésée entra dans le labyrinthe, pas à pas, en laissant le fil derrière lui."
+          },
           "show": ["dentro"],
           "moves": [
             {"target": "teseo2", "act": "walk", "for": 5.6, "x": 440},
@@ -337,7 +429,7 @@
     },
     {
       "id": "combate",
-      "title": "El combate",
+      "title": {"es": "El combate", "en": "The fight", "fr": "Le combat"},
       "panels": [
         {
           "id": "embestida",
@@ -360,7 +452,16 @@
             {"id": "sombra", "art": "sombra", "x": 776, "y": 202, "height": 900, "opacity": 0.86},
             {"id": "ojos", "art": "ojos", "x": 1236, "y": 122, "height": 64, "scale": 0},
             {"id": "golpe", "art": "impacto", "x": 130, "y": 130, "height": 230, "scale": 0},
-            {"id": "pum", "text": "¡PUM!", "x": 130, "y": 130, "height": 70, "color": "#E8503A", "scale": 0, "rotate": -8}
+            {
+              "id": "pum",
+              "text": {"es": "¡PUM!", "en": "BAM!", "fr": "BOUM !"},
+              "x": 130,
+              "y": 130,
+              "height": 70,
+              "color": "#E8503A",
+              "scale": 0,
+              "rotate": -8
+            }
           ]
         },
         {
@@ -387,7 +488,16 @@
               "pose": {"armF": -50}
             },
             {"id": "chispa", "art": "impacto", "x": 392, "y": 100, "height": 170, "scale": 0},
-            {"id": "clon", "text": "¡CLONC!", "x": 392, "y": 100, "height": 50, "color": "#E8503A", "scale": 0, "rotate": -6}
+            {
+              "id": "clon",
+              "text": {"es": "¡CLONC!", "en": "CLANG!", "fr": "CLONC !"},
+              "x": 392,
+              "y": 100,
+              "height": 50,
+              "color": "#E8503A",
+              "scale": 0,
+              "rotate": -6
+            }
           ]
         },
         {
@@ -447,7 +557,11 @@
       "beats": [
         {
           "speaker": "narrador",
-          "text": "De pronto, en el pasillo más oscuro, brillaron dos ojos rojos…",
+          "text": {
+            "es": "De pronto, en el pasillo más oscuro, brillaron dos ojos rojos…",
+            "en": "Suddenly, in the darkest passage, two red eyes were shining…",
+            "fr": "Soudain, dans le couloir le plus sombre, deux yeux rouges se mirent à briller…"
+          },
           "moves": [
             {"target": "ojos", "act": "pop", "at": 1.8, "for": 0.4},
             {"target": "teseo", "act": "shake", "at": 2.4, "for": 1.2, "amount": 1.6}
@@ -455,7 +569,7 @@
         },
         {
           "speaker": "minotauro",
-          "text": "¡MUUUUU! ¿Quién se atreve a entrar en mi casa?",
+          "text": {"es": "¡MUUUUU! ¿Quién se atreve a entrar en mi casa?", "en": "MOOOOO! Who dares to enter my house?", "fr": "MEUUUH ! Qui ose entrer dans ma maison ?"},
           "bubble": {"panel": "embestida", "x": 1130, "y": 196, "width": 520, "shift": -200},
           "moves": [
             {"target": "sombra", "for": 0.7, "opacity": 0},
@@ -466,7 +580,11 @@
         },
         {
           "speaker": "narrador",
-          "text": "El Minotauro bajó los cuernos y corrió hacia Teseo. ¡Y Teseo saltó justo a tiempo!",
+          "text": {
+            "es": "El Minotauro bajó los cuernos y corrió hacia Teseo. ¡Y Teseo saltó justo a tiempo!",
+            "en": "The Minotaur lowered his horns and ran at Theseus. And Theseus jumped just in time!",
+            "fr": "Le Minotaure baissa les cornes et courut vers Thésée. Et Thésée sauta juste à temps !"
+          },
           "moves": [
             {"target": "minotauro.head", "for": 0.5, "rotate": 24},
             {"target": "polvo", "at": 0.5, "for": 0.2, "opacity": 1},
@@ -485,7 +603,11 @@
         },
         {
           "speaker": "narrador",
-          "text": "Teseo levantó su espada, y los dos lucharon un buen rato.",
+          "text": {
+            "es": "Teseo levantó su espada, y los dos lucharon un buen rato.",
+            "en": "Theseus raised his sword, and the two of them fought for a good while.",
+            "fr": "Thésée leva son épée, et tous les deux se battirent un bon moment."
+          },
           "show": ["lucha"],
           "moves": [
             {"target": "teseo2", "act": "slash", "at": 0.6, "for": 1.3, "dx": 40},
@@ -516,7 +638,11 @@
         },
         {
           "speaker": "narrador",
-          "text": "Hasta que, al final, el Minotauro cayó al suelo, vencido.",
+          "text": {
+            "es": "Hasta que, al final, el Minotauro cayó al suelo, vencido.",
+            "en": "Until, at last, the Minotaur fell to the ground, defeated.",
+            "fr": "Et à la fin, le Minotaure tomba par terre, vaincu."
+          },
           "show": ["final"],
           "moves": [
             {"target": "mino3", "act": "shake", "at": 0.8, "for": 0.7, "amount": 5},
@@ -536,7 +662,7 @@
     },
     {
       "id": "regreso",
-      "title": "El camino de vuelta",
+      "title": {"es": "El camino de vuelta", "en": "The way back", "fr": "Le chemin du retour"},
       "panels": [
         {
           "id": "vuelta",
@@ -629,14 +755,26 @@
                 {"prop": "rotate", "amount": 1.5, "period": 4.4}
               ]
             },
-            {"id": "fin", "text": "Fin", "x": 1090, "y": 130, "height": 170, "scale": 0, "rotate": -4}
+            {
+              "id": "fin",
+              "text": {"es": "Fin", "en": "The End", "fr": "Fin"},
+              "x": 1090,
+              "y": 130,
+              "height": 170,
+              "scale": 0,
+              "rotate": -4
+            }
           ]
         }
       ],
       "beats": [
         {
           "speaker": "narrador",
-          "text": "Teseo siguió el hilo, una vuelta y otra vuelta, hasta encontrar la salida.",
+          "text": {
+            "es": "Teseo siguió el hilo, una vuelta y otra vuelta, hasta encontrar la salida.",
+            "en": "Theseus followed the thread, turn after turn, until he found the way out.",
+            "fr": "Thésée suivit le fil, un tournant après l’autre, jusqu’à la sortie."
+          },
           "moves": [
             {"target": "teseo", "at": 0, "for": 0.253, "ease": "linear", "y": 71},
             {"target": "teseo", "at": 0.253, "for": 2.043, "ease": "linear", "x": 306, "face": "left"},
@@ -654,7 +792,7 @@
         },
         {
           "speaker": "ariadna",
-          "text": "¡Lo lograste!",
+          "text": {"es": "¡Lo lograste!", "en": "You did it!", "fr": "Tu as réussi !"},
           "seconds": 2.2,
           "show": ["abrazo"],
           "bubble": {"panel": "abrazo", "x": 215, "y": 130, "width": 360, "shift": 40},
@@ -665,8 +803,8 @@
         },
         {
           "speaker": "teseo",
-          "text": "Lo logramos juntos. Tu idea me salvó.",
-          "bubble": {"panel": "abrazo", "x": 520, "y": 160, "width": 470, "shift": 0},
+          "text": {"es": "Lo logramos juntos. Tu idea me salvó.", "en": "We did it together. Your idea saved me.", "fr": "On a réussi ensemble. Ton idée m’a sauvé."},
+          "bubble": {"panel": "abrazo", "x": 520, "y": 160, "width": 500, "shift": 0},
           "moves": [
             {"target": "teseo2", "act": "walk", "for": 1.2, "x": 440},
             {"target": "ariadna2", "act": "walk", "for": 1.2, "x": 312}
@@ -674,7 +812,11 @@
         },
         {
           "speaker": "narrador",
-          "text": "Y al amanecer, los dos se fueron navegando por el mar azul.",
+          "text": {
+            "es": "Y al amanecer, los dos se fueron navegando por el mar azul.",
+            "en": "And at sunrise, the two of them sailed away across the blue sea.",
+            "fr": "Et au lever du soleil, tous les deux partirent en bateau sur la mer bleue."
+          },
           "show": ["alba"],
           "moves": [
             {"target": "corazon", "act": "pop", "for": 0.5},
@@ -689,7 +831,7 @@
         },
         {
           "speaker": "narrador",
-          "text": "Y colorín colorado, este cuento se ha acabado.",
+          "text": {"es": "Y colorín colorado, este cuento se ha acabado.", "en": "Snip, snap, snout, this tale’s told out.", "fr": "Cric, crac, l’histoire est dans le sac !"},
           "moves": [
             {"target": "fin", "act": "pop", "at": 1.8, "for": 0.6}
           ]

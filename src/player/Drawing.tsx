@@ -1,7 +1,9 @@
 import { memo } from 'react';
 import { Animated, StyleSheet } from 'react-native';
 import Svg, { SvgXml, Text as SvgText } from 'react-native-svg';
+import { paint } from '../core/art';
 import { faceValue } from '../core/compile';
+import { inLanguage } from '../core/text';
 import type { Art, ArtPart, Element, Loop } from '../core/types';
 import { fonts, palette } from '../ui/theme';
 import { loopFrames } from './loops';
@@ -58,7 +60,7 @@ function Part({ art, part, element, unit }: { art: Art; part: ArtPart; element: 
       position: 'absolute', left: x * unit, top: y * unit, width: w * unit, height: h * unit,
       transform: transform as never, opacity: (opacity ?? 1) as never,
     }}>
-      <SvgXml xml={part.xml} width="100%" height="100%" />
+      <SvgXml xml={paint(part.xml, { ...art.colors, ...element.colors })} width="100%" height="100%" />
     </Animated.View>
   );
 }
@@ -81,8 +83,9 @@ export const Drawing = memo(function Drawing({ element: e }: { element: Element 
   const scene = useScene();
   const s = scene.scale;
   const art = e.art === undefined ? undefined : scene.library[e.art]!;
+  const text = e.text === undefined ? '' : inLanguage(e.text, scene.language);
   const unit = art ? (e.height / art.height) * s : s;
-  const width = art ? art.width * unit : (e.text!.length * TEXT_WIDTH + 1) * e.height * s;
+  const width = art ? art.width * unit : (text.length * TEXT_WIDTH + 1) * e.height * s;
   const height = art ? art.height * unit : e.height * 1.4 * s;
   const anchor = art ? [art.anchor[0] * unit, art.anchor[1] * unit] as const : [width / 2, height / 2] as const;
 
@@ -107,7 +110,7 @@ export const Drawing = memo(function Drawing({ element: e }: { element: Element 
         <Reveal element={e} width={width}>
           {art
             ? art.parts.filter(p => !e.hide?.includes(p.id)).map(p => <Part key={p.id} art={art} part={p} element={e} unit={unit} />)
-            : <Lettering text={e.text!} color={e.color ?? palette.thread} size={e.height * s} width={width} height={height} />}
+            : <Lettering text={text} color={e.color ?? palette.thread} size={e.height * s} width={width} height={height} />}
         </Reveal>
       </Animated.View>
     </Animated.View>
