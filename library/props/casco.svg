@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 570" stroke-linejoin="round" stroke-linecap="round">
+<g id="casco" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M60 330 C70 420 120 484 210 490 H440 C540 486 600 420 640 300 C606 318 590 372 560 384 H130 C100 372 90 340 60 330 Z" fill="#A85A32" stroke="#2B1B33" stroke-width="7"/>
+<path d="M112 424 H574" stroke="#7A3D22" stroke-width="9"/><path d="M130 386 H558" stroke="#F0B63C" stroke-width="13"/>
+<circle cx="568" cy="414" r="17" fill="#fff" stroke="#2B1B33" stroke-width="6"/><circle cx="573" cy="414" r="7" fill="#2B1B33"/>
+<path d="M200 440 L150 540 M280 446 L236 548 M360 446 L320 548 M440 442 L406 540" stroke="#2B1B33" stroke-width="17"/><path d="M200 440 L150 540 M280 446 L236 548 M360 446 L320 548 M440 442 L406 540" stroke="#D9A066" stroke-width="7"/>
+</g>
+</svg>

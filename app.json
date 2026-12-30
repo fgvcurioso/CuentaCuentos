@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "CuentaCuentos",
+    "slug": "cuentacuentos",
+    "version": "1.0.0",
+    "orientation": "landscape",
+    "icon": "./assets/icon.png",
+    "backgroundColor": "#231838",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.fidel.cuentacuentos",
+      "adaptiveIcon": {
+        "backgroundColor": "#231838",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": { "favicon": "./assets/icon.png", "output": "single" },
+    "plugins": ["expo-font"]
+  }
+}

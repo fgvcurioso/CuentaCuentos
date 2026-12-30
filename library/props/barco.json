@@ -1,0 +1,22 @@
+{
+  "anchor": [
+    350,
+    490
+  ],
+  "parts": {
+    "vela": {
+      "pivot": [
+        320,
+        90
+      ]
+    }
+  },
+  "loops": [
+    {
+      "part": "vela",
+      "prop": "rotate",
+      "amount": 1.6,
+      "period": 3.2
+    }
+  ]
+}

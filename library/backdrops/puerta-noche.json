@@ -1,0 +1,10 @@
+{
+  "loops": [
+    {
+      "part": "estrellas",
+      "prop": "opacity",
+      "amount": 0.25,
+      "period": 3
+    }
+  ]
+}

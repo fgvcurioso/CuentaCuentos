@@ -1,0 +1,24 @@
+{
+  "parts": {
+    "fuego": {
+      "pivot": [
+        60,
+        98
+      ]
+    }
+  },
+  "loops": [
+    {
+      "part": "fuego",
+      "prop": "scaleY",
+      "amount": 0.1,
+      "period": 0.7
+    },
+    {
+      "part": "fuego",
+      "prop": "rotate",
+      "amount": 4,
+      "period": 1.1
+    }
+  ]
+}

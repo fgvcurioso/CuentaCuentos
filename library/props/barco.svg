@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 570" stroke-linejoin="round" stroke-linecap="round">
+<g id="mastil" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M320 60 V390" stroke="#2B1B33" stroke-width="26"/><path d="M320 60 V390" stroke="#8A4B2A" stroke-width="13"/><path d="M320 58 L268 34 L320 14 Z" fill="#2F7FB8" stroke="#2B1B33" stroke-width="7"/>
+</g>
+<g id="vela" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M168 92 C300 70 380 96 470 84 C500 170 494 250 462 330 C370 312 280 338 176 322 C206 240 200 160 168 92 Z" fill="#FBF3DF" stroke="#2B1B33" stroke-width="7"/><path d="M194 160 C300 146 390 166 484 152 M196 246 C290 236 386 252 484 238" stroke="#D0402F" stroke-width="26"/><path d="M168 92 C300 70 380 96 470 84" stroke="#2B1B33" stroke-width="16"/>
+</g>
+<g id="casco" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M60 330 C70 420 120 484 210 490 H440 C540 486 600 420 640 300 C606 318 590 372 560 384 H130 C100 372 90 340 60 330 Z" fill="#A85A32" stroke="#2B1B33" stroke-width="7"/>
+<path d="M112 424 H574" stroke="#7A3D22" stroke-width="9"/><path d="M130 386 H558" stroke="#F0B63C" stroke-width="13"/>
+<circle cx="568" cy="414" r="17" fill="#fff" stroke="#2B1B33" stroke-width="6"/><circle cx="573" cy="414" r="7" fill="#2B1B33"/>
+<path d="M200 440 L150 540 M280 446 L236 548 M360 446 L320 548 M440 442 L406 540" stroke="#2B1B33" stroke-width="17"/><path d="M200 440 L150 540 M280 446 L236 548 M360 446 L320 548 M440 442 L406 540" stroke="#D9A066" stroke-width="7"/>
+</g>
+</svg>

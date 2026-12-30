@@ -1,0 +1,36 @@
+{
+  "loops": [
+    {
+      "part": "nubes",
+      "prop": "x",
+      "amount": 40,
+      "period": 24
+    },
+    {
+      "part": "olas1",
+      "prop": "x",
+      "amount": 22,
+      "period": 6
+    },
+    {
+      "part": "olas2",
+      "prop": "x",
+      "amount": 34,
+      "period": 5,
+      "phase": 0.3
+    },
+    {
+      "part": "olas3",
+      "prop": "x",
+      "amount": 44,
+      "period": 4.4,
+      "phase": 0.6
+    },
+    {
+      "part": "olas3",
+      "prop": "y",
+      "amount": 8,
+      "period": 3.3
+    }
+  ]
+}

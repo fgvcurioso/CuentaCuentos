@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 260" stroke-linejoin="round" stroke-linecap="round">
+<g id="mango" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M42 110 H78 L68 244 H52 Z" fill="#8A4B2A" stroke="#2B1B33" stroke-width="7"/><path d="M34 96 H86 V122 H34 Z" fill="#E0A92E" stroke="#2B1B33" stroke-width="7"/>
+</g>
+<g id="fuego" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M60 8 C76 40 102 54 90 92 C86 106 34 106 30 92 C18 58 52 48 60 8 Z" fill="#F2701D" stroke="#2B1B33" stroke-width="7"/><path d="M60 48 C68 66 80 72 72 94 H48 C40 74 56 66 60 48 Z" fill="#FFE27A"/>
+</g>
+</svg>

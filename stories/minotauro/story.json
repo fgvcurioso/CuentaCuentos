@@ -1,0 +1,700 @@
+{
+  "title": "Ariadna, Teseo y el Minotauro",
+  "subtitle": "Un cuento de la antigua Grecia",
+  "languages": ["es-US", "es-MX", "es-ES"],
+  "narrator": "narrador",
+  "voices": {
+    "narrador": {"name": "Narrador", "pitch": 1.0, "rate": 0.92},
+    "ariadna": {"name": "Ariadna", "pitch": 1.35, "rate": 1.0},
+    "teseo": {"name": "Teseo", "pitch": 0.9, "rate": 1.05},
+    "minos": {"name": "Rey Minos", "pitch": 0.7, "rate": 0.9},
+    "minotauro": {"name": "Minotauro", "pitch": 0.5, "rate": 0.8}
+  },
+  "cover": {
+    "id": "portada",
+    "rect": [0, 0, 1240, 560],
+    "backdrop": "puerta-noche",
+    "backdropAt": {"x": 600, "y": 250, "height": 720},
+    "elements": [
+      {"id": "c-mino", "art": "minotauro", "x": 1026, "y": 500, "height": 400, "face": "left"},
+      {
+        "id": "c-ariadna",
+        "art": "ariadna",
+        "x": 330,
+        "y": 535,
+        "height": 410,
+        "pose": {"armF": -60}
+      },
+      {"id": "c-ovillo", "art": "ovillo", "x": 428, "y": 392, "height": 64},
+      {
+        "id": "c-teseo",
+        "art": "teseo",
+        "x": 620,
+        "y": 535,
+        "height": 420,
+        "pose": {"armF": -40}
+      }
+    ]
+  },
+  "pages": [
+    {
+      "id": "personajes",
+      "title": "Una isla con un secreto",
+      "panels": [
+        {
+          "id": "mar",
+          "rect": [24, 24, 1552, 386],
+          "backdrop": "isla",
+          "backdropAt": {"x": 776, "y": 196, "height": 873},
+          "elements": [
+            {
+              "id": "vela-lejos",
+              "art": "barco",
+              "x": -120,
+              "y": 356,
+              "height": 170,
+              "loops": [
+                {"prop": "y", "amount": 9, "period": 3.3},
+                {"prop": "rotate", "amount": 1.5, "period": 4.4}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r-ariadna",
+          "rect": [24, 430, 504, 330],
+          "color": "#F29C8E",
+          "backdrop": "rayos",
+          "elements": [
+            {"id": "ariadna", "art": "ariadna", "x": 215, "y": 470, "height": 480},
+            {"id": "n-ariadna", "text": "Ariadna", "x": 385, "y": 290, "height": 62, "scale": 0, "rotate": -5}
+          ]
+        },
+        {
+          "id": "r-minotauro",
+          "rect": [548, 430, 504, 330],
+          "color": "#7A5C93",
+          "backdrop": "rayos",
+          "elements": [
+            {"id": "minotauro", "art": "minotauro", "x": 252, "y": 470, "height": 480},
+            {"id": "n-minotauro", "text": "Minotauro", "x": 262, "y": 294, "height": 62, "scale": 0, "rotate": 3}
+          ]
+        },
+        {
+          "id": "r-teseo",
+          "rect": [1072, 430, 504, 330],
+          "color": "#7CC6D6",
+          "backdrop": "rayos",
+          "elements": [
+            {
+              "id": "teseo",
+              "art": "teseo",
+              "x": 205,
+              "y": 470,
+              "height": 480,
+              "pose": {"armF": -20}
+            },
+            {"id": "n-teseo", "text": "Teseo", "x": 385, "y": 290, "height": 62, "scale": 0, "rotate": -4}
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "speaker": "narrador",
+          "text": "Hace mucho, mucho tiempo, en medio del mar, había una isla llamada Creta.",
+          "moves": [
+            {"target": "panel:mar", "for": 6, "scale": 1.04}
+          ]
+        },
+        {
+          "speaker": "narrador",
+          "text": "Allí vivía Ariadna, una princesa muy lista que siempre tenía una buena idea.",
+          "show": ["r-ariadna"],
+          "moves": [
+            {"target": "ariadna", "act": "wave", "at": 0.5, "for": 2.6},
+            {"target": "n-ariadna", "act": "pop", "at": 0.7, "for": 0.5}
+          ]
+        },
+        {
+          "speaker": "narrador",
+          "text": "En la misma isla vivía el Minotauro, mitad hombre y mitad toro.",
+          "show": ["r-minotauro"],
+          "moves": [
+            {"target": "minotauro", "act": "nod", "at": 0.8, "for": 1.8},
+            {"target": "n-minotauro", "act": "pop", "at": 0.7, "for": 0.5}
+          ]
+        },
+        {
+          "speaker": "minotauro",
+          "text": "¡Muuuuu!",
+          "seconds": 2.2,
+          "bubble": {"panel": "r-minotauro", "x": 330, "y": 62, "width": 330, "shift": -10},
+          "moves": [
+            {"target": "minotauro", "act": "shake", "for": 1.2, "amount": 3},
+            {"target": "panel:r-minotauro", "act": "quake", "for": 1.0, "amount": 7}
+          ]
+        },
+        {
+          "speaker": "narrador",
+          "text": "Y desde muy lejos, en un barco, llegaba Teseo, un joven muy valiente.",
+          "show": ["r-teseo"],
+          "moves": [
+            {"target": "vela-lejos", "for": 5.5, "dx": 440, "ease": "out"},
+            {"target": "n-teseo", "act": "pop", "at": 0.7, "for": 0.5}
+          ]
+        },
+        {
+          "speaker": "teseo",
+          "text": "¡Yo no le tengo miedo a ningún monstruo!",
+          "bubble": {"panel": "r-teseo", "x": 270, "y": 62, "width": 470, "shift": -14},
+          "moves": [
+            {"target": "teseo", "act": "slash", "at": 0.3, "for": 1.6, "dx": 12}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laberinto",
+      "title": "El laberinto",
+      "panels": [
+        {
+          "id": "mapa",
+          "rect": [24, 24, 912, 736],
+          "backdrop": "laberinto",
+          "elements": [
+            {"id": "mino-mapa", "art": "minotauro", "x": 329, "y": 146, "height": 112}
+          ]
+        },
+        {
+          "id": "trono",
+          "rect": [956, 24, 620, 358],
+          "backdrop": "trono",
+          "backdropAt": {"x": 310, "y": 150, "height": 560},
+          "elements": [
+            {"id": "minos", "art": "minos", "x": 420, "y": 440, "height": 410, "face": "left"}
+          ]
+        },
+        {
+          "id": "plan",
+          "rect": [956, 402, 620, 358],
+          "backdrop": "puerta-dia",
+          "backdropAt": {"x": 150, "y": 120, "height": 560},
+          "elements": [
+            {
+              "id": "teseo",
+              "art": "teseo",
+              "x": 190,
+              "y": 340,
+              "height": 300,
+              "hide": ["espada"],
+              "pose": {"armF": 0}
+            },
+            {
+              "id": "duda",
+              "text": "?",
+              "x": 300,
+              "y": 90,
+              "height": 110,
+              "scale": 0,
+              "rotate": 10,
+              "loops": [
+                {"prop": "y", "amount": 8, "period": 1.8}
+              ]
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "speaker": "narrador",
+          "text": "El Minotauro estaba encerrado en un laberinto: una casa enorme, llena de pasillos que daban vueltas y vueltas.",
+          "moves": [
+            {"target": "mino-mapa", "act": "walk", "for": 2.4, "x": 669},
+            {"target": "mino-mapa", "act": "walk", "at": 2.6, "for": 2.4, "x": 329, "face": "left"},
+            {"target": "mino-mapa", "act": "walk", "at": 5.1, "for": 1.4, "y": 316}
+          ]
+        },
+        {
+          "speaker": "narrador",
+          "text": "Lo mandó construir el rey Minos, el papá de Ariadna.",
+          "show": ["trono"],
+          "moves": [
+            {"target": "minos", "act": "nod", "at": 0.8, "for": 1.8}
+          ]
+        },
+        {
+          "speaker": "minos",
+          "text": "¡Quien entra en mi laberinto nunca encuentra la salida! ¡Ja, ja, ja!",
+          "bubble": {"panel": "trono", "x": 285, "y": 250, "width": 480, "shift": -180},
+          "moves": [
+            {"target": "minos.armB", "at": 0.2, "for": 0.5, "rotate": -70},
+            {"target": "minos", "act": "shake", "at": 3, "for": 1.6, "amount": 2}
+          ]
+        },
+        {
+          "speaker": "narrador",
+          "text": "Teseo quería vencer al Minotauro. Pero ¿cómo iba a salir después de allí?",
+          "show": ["plan"],
+          "moves": [
+            {"target": "teseo", "act": "walk", "for": 2, "x": 250},
+            {"target": "duda", "act": "pop", "at": 2.4, "for": 0.5},
+            {"target": "teseo.armF", "at": 2.4, "for": 0.5, "rotate": -128}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hilo",
+      "title": "El ovillo de hilo",
+      "panels": [
+        {
+          "id": "noche",
+          "rect": [24, 24, 960, 736],
+          "backdrop": "puerta-noche",
+          "backdropAt": {"x": 310, "y": 360, "height": 800},
+          "elements": [
+            {
+              "id": "teseo",
+              "art": "teseo",
+              "x": 590,
+              "y": 690,
+              "height": 440,
+              "face": "left",
+              "hide": ["espada"]
+            },
+            {
+              "id": "ariadna",
+              "art": "ariadna",
+              "x": -120,
+              "y": 690,
+              "height": 430,
+              "pose": {"armF": -42}
+            },
+            {"id": "ovillo", "art": "ovillo", "x": -94, "y": 548, "height": 70}
+          ]
+        },
+        {
+          "id": "dentro",
+          "rect": [1004, 24, 572, 736],
+          "backdrop": "pasillo",
+          "backdropAt": {"x": 286, "y": 350, "height": 800},
+          "elements": [
+            {"id": "t1", "art": "antorcha", "x": 70, "y": 230, "height": 190},
+            {"id": "t2", "art": "antorcha", "x": 502, "y": 230, "height": 190},
+            {"id": "hilo", "art": "hilo", "x": 40, "y": 662, "height": 46, "reveal": 0},
+            {
+              "id": "teseo2",
+              "art": "teseo",
+              "x": -110,
+              "y": 668,
+              "height": 370,
+              "pose": {"armF": -25}
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "speaker": "narrador",
+          "text": "Esa noche, Ariadna buscó a Teseo en secreto, junto a la puerta del laberinto.",
+          "moves": [
+            {"target": "ariadna", "act": "walk", "for": 3.6, "x": 250},
+            {"target": "ovillo", "for": 3.6, "x": 276, "ease": "linear"}
+          ]
+        },
+        {
+          "speaker": "ariadna",
+          "text": "Toma este ovillo de hilo. Ata una punta a la puerta y no lo sueltes.",
+          "bubble": {"panel": "noche", "x": 300, "y": 262, "width": 560, "shift": 20},
+          "moves": [
+            {"target": "ariadna.armF", "at": 0.6, "for": 0.6, "rotate": -88},
+            {"target": "ovillo", "at": 0.6, "for": 0.6, "x": 312, "y": 500}
+          ]
+        },
+        {
+          "speaker": "teseo",
+          "text": "¡Claro! Para volver, solo tengo que seguir el hilo.",
+          "bubble": {"panel": "noche", "x": 560, "y": 262, "width": 560, "shift": 40},
+          "moves": [
+            {"target": "teseo.armF", "for": 0.6, "rotate": -70},
+            {"target": "ovillo", "at": 0.6, "for": 0.35, "x": 420, "y": 420, "ease": "out"},
+            {"target": "ovillo", "at": 0.95, "for": 0.35, "x": 530, "y": 516, "ease": "in"},
+            {"target": "ariadna.armF", "at": 1.3, "for": 0.6, "rotate": 0},
+            {"target": "teseo", "act": "jump", "at": 1.9, "for": 0.7, "amount": 40},
+            {"target": "ovillo", "act": "jump", "at": 1.9, "for": 0.7, "amount": 40}
+          ]
+        },
+        {
+          "speaker": "narrador",
+          "text": "Y así, Teseo entró en el laberinto, paso a paso, dejando el hilo detrás de él.",
+          "show": ["dentro"],
+          "moves": [
+            {"target": "teseo2", "act": "walk", "for": 5.6, "x": 440},
+            {"target": "hilo", "for": 5.6, "reveal": 0.905, "ease": "linear"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "combate",
+      "title": "El combate",
+      "panels": [
+        {
+          "id": "embestida",
+          "rect": [24, 24, 1552, 404],
+          "backdrop": "pasillo",
+          "backdropAt": {"x": 776, "y": 150, "height": 880},
+          "elements": [
+            {"id": "t1", "art": "antorcha", "x": 430, "y": 130, "height": 170},
+            {"id": "t2", "art": "antorcha", "x": 1450, "y": 130, "height": 170},
+            {
+              "id": "teseo",
+              "art": "teseo",
+              "x": 240,
+              "y": 372,
+              "height": 300,
+              "pose": {"armF": -30}
+            },
+            {"id": "minotauro", "art": "minotauro", "x": 1240, "y": 376, "height": 360, "face": "left"},
+            {"id": "polvo", "art": "polvo", "x": 1330, "y": 350, "height": 90, "opacity": 0},
+            {"id": "sombra", "art": "sombra", "x": 776, "y": 202, "height": 900, "opacity": 0.86},
+            {"id": "ojos", "art": "ojos", "x": 1236, "y": 122, "height": 64, "scale": 0},
+            {"id": "golpe", "art": "impacto", "x": 130, "y": 130, "height": 230, "scale": 0},
+            {"id": "pum", "text": "¡PUM!", "x": 130, "y": 130, "height": 70, "color": "#E8503A", "scale": 0, "rotate": -8}
+          ]
+        },
+        {
+          "id": "lucha",
+          "rect": [24, 448, 766, 312],
+          "color": "#D9583F",
+          "backdrop": "rayos",
+          "elements": [
+            {
+              "id": "teseo2",
+              "art": "teseo",
+              "x": 230,
+              "y": 420,
+              "height": 390,
+              "pose": {"armF": -45}
+            },
+            {
+              "id": "mino2",
+              "art": "minotauro",
+              "x": 560,
+              "y": 430,
+              "height": 440,
+              "face": "left",
+              "pose": {"armF": -50}
+            },
+            {"id": "chispa", "art": "impacto", "x": 392, "y": 100, "height": 170, "scale": 0},
+            {"id": "clon", "text": "¡CLONC!", "x": 392, "y": 100, "height": 50, "color": "#E8503A", "scale": 0, "rotate": -6}
+          ]
+        },
+        {
+          "id": "final",
+          "rect": [810, 448, 766, 312],
+          "backdrop": "pasillo",
+          "backdropAt": {"x": 383, "y": 70, "height": 760},
+          "elements": [
+            {
+              "id": "teseo3",
+              "art": "teseo",
+              "x": 180,
+              "y": 290,
+              "height": 250,
+              "pose": {"armF": -30}
+            },
+            {"id": "mino3", "art": "minotauro", "x": 400, "y": 248, "height": 270, "face": "left"},
+            {
+              "id": "e1",
+              "art": "estrella",
+              "x": 560,
+              "y": 150,
+              "height": 46,
+              "scale": 0,
+              "loops": [
+                {"prop": "x", "amount": 46, "period": 1.6},
+                {"prop": "y", "amount": 14, "period": 1.6, "phase": 0.25}
+              ]
+            },
+            {
+              "id": "e2",
+              "art": "estrella",
+              "x": 560,
+              "y": 150,
+              "height": 38,
+              "scale": 0,
+              "loops": [
+                {"prop": "x", "amount": 46, "period": 1.6, "phase": 0.33},
+                {"prop": "y", "amount": 14, "period": 1.6, "phase": 0.58}
+              ]
+            },
+            {
+              "id": "e3",
+              "art": "estrella",
+              "x": 560,
+              "y": 150,
+              "height": 42,
+              "scale": 0,
+              "loops": [
+                {"prop": "x", "amount": 46, "period": 1.6, "phase": 0.66},
+                {"prop": "y", "amount": 14, "period": 1.6, "phase": 0.91}
+              ]
+            }
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "speaker": "narrador",
+          "text": "De pronto, en el pasillo más oscuro, brillaron dos ojos rojos…",
+          "moves": [
+            {"target": "ojos", "act": "pop", "at": 1.8, "for": 0.4},
+            {"target": "teseo", "act": "shake", "at": 2.4, "for": 1.2, "amount": 1.6}
+          ]
+        },
+        {
+          "speaker": "minotauro",
+          "text": "¡MUUUUU! ¿Quién se atreve a entrar en mi casa?",
+          "bubble": {"panel": "embestida", "x": 1130, "y": 196, "width": 520, "shift": -200},
+          "moves": [
+            {"target": "sombra", "for": 0.7, "opacity": 0},
+            {"target": "ojos", "for": 0.4, "opacity": 0},
+            {"target": "panel:embestida", "act": "quake", "at": 0.1, "for": 1.2, "amount": 8},
+            {"target": "minotauro", "act": "shake", "at": 0.1, "for": 1.2, "amount": 3}
+          ]
+        },
+        {
+          "speaker": "narrador",
+          "text": "El Minotauro bajó los cuernos y corrió hacia Teseo. ¡Y Teseo saltó justo a tiempo!",
+          "moves": [
+            {"target": "minotauro.head", "for": 0.5, "rotate": 24},
+            {"target": "polvo", "at": 0.5, "for": 0.2, "opacity": 1},
+            {"target": "polvo", "at": 0.9, "for": 1.2, "opacity": 0, "scale": 1.6},
+            {"target": "minotauro", "act": "run", "at": 0.8, "for": 2.2, "x": 330},
+            {"target": "teseo", "act": "jump", "at": 1.7, "for": 1.2, "x": 780, "amount": 190},
+            {
+              "target": ["golpe", "pum"],
+              "act": "pop",
+              "at": 2.95,
+              "for": 0.3
+            },
+            {"target": "panel:embestida", "act": "quake", "at": 2.95, "for": 0.6, "amount": 16},
+            {"target": "teseo", "at": 3.1, "for": 0.1, "face": "left"}
+          ]
+        },
+        {
+          "speaker": "narrador",
+          "text": "Teseo levantó su espada, y los dos lucharon un buen rato.",
+          "show": ["lucha"],
+          "moves": [
+            {"target": "teseo2", "act": "slash", "at": 0.6, "for": 1.3, "dx": 40},
+            {"target": "mino2", "act": "slash", "at": 0.6, "for": 1.3, "dx": -30},
+            {
+              "target": ["chispa", "clon"],
+              "act": "pop",
+              "at": 1.35,
+              "for": 0.25
+            },
+            {"target": "panel:lucha", "act": "quake", "at": 1.35, "for": 0.4, "amount": 10},
+            {
+              "target": ["chispa", "clon"],
+              "at": 2.0,
+              "for": 0.25,
+              "scale": 0
+            },
+            {"target": "teseo2", "act": "slash", "at": 2.3, "for": 1.3, "dx": 40},
+            {"target": "mino2", "act": "slash", "at": 2.3, "for": 1.3, "dx": -30},
+            {
+              "target": ["chispa", "clon"],
+              "act": "pop",
+              "at": 3.05,
+              "for": 0.25
+            },
+            {"target": "panel:lucha", "act": "quake", "at": 3.05, "for": 0.4, "amount": 10}
+          ]
+        },
+        {
+          "speaker": "narrador",
+          "text": "Hasta que, al final, el Minotauro cayó al suelo, vencido.",
+          "show": ["final"],
+          "moves": [
+            {"target": "mino3", "act": "shake", "at": 0.8, "for": 0.7, "amount": 5},
+            {"target": "mino3", "act": "fall", "at": 1.6, "for": 1.1, "amount": 84},
+            {"target": "panel:final", "act": "quake", "at": 2.35, "for": 0.5, "amount": 12},
+            {
+              "target": ["e1", "e2", "e3"],
+              "act": "pop",
+              "at": 2.8,
+              "for": 0.4
+            },
+            {"target": "teseo3.armF", "at": 2.9, "for": 0.6, "rotate": -85},
+            {"target": "teseo3", "act": "jump", "at": 3.0, "for": 0.7, "amount": 40}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regreso",
+      "title": "El camino de vuelta",
+      "panels": [
+        {
+          "id": "vuelta",
+          "rect": [24, 24, 760, 400],
+          "backdrop": "laberinto",
+          "backdropAt": {"x": 380, "y": 200, "height": 427.5},
+          "elements": [
+            {"id": "camino", "art": "camino", "x": 380, "y": 200, "height": 427.5},
+            {"id": "teseo", "art": "teseo", "x": 701, "y": 120, "height": 84, "face": "left"}
+          ]
+        },
+        {
+          "id": "abrazo",
+          "rect": [804, 24, 772, 400],
+          "backdrop": "puerta-dia",
+          "backdropAt": {"x": 210, "y": 150, "height": 640},
+          "elements": [
+            {"id": "ariadna2", "art": "ariadna", "x": 190, "y": 385, "height": 280},
+            {
+              "id": "teseo2",
+              "art": "teseo",
+              "x": 564,
+              "y": 385,
+              "height": 284,
+              "face": "left",
+              "hide": ["espada"]
+            },
+            {
+              "id": "corazon",
+              "text": "♥",
+              "x": 312,
+              "y": 84,
+              "height": 90,
+              "color": "#E8503A",
+              "scale": 0,
+              "loops": [
+                {"prop": "y", "amount": 8, "period": 1.6}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alba",
+          "rect": [24, 444, 1552, 316],
+          "backdrop": "amanecer",
+          "backdropAt": {"x": 776, "y": 30, "height": 873},
+          "elements": [
+            {
+              "id": "barco",
+              "art": "barco",
+              "x": 250,
+              "y": 262,
+              "height": 260,
+              "loops": [
+                {"prop": "y", "amount": 9, "period": 3.3},
+                {"prop": "rotate", "amount": 1.5, "period": 4.4}
+              ]
+            },
+            {
+              "id": "ariadna3",
+              "art": "ariadna",
+              "x": 204,
+              "y": 232,
+              "height": 118,
+              "loops": [
+                {"prop": "y", "amount": 9, "period": 3.3},
+                {"prop": "rotate", "amount": 1.5, "period": 4.4}
+              ]
+            },
+            {
+              "id": "teseo3",
+              "art": "teseo",
+              "x": 312,
+              "y": 232,
+              "height": 120,
+              "hide": ["espada"],
+              "loops": [
+                {"prop": "y", "amount": 9, "period": 3.3},
+                {"prop": "rotate", "amount": 1.5, "period": 4.4}
+              ]
+            },
+            {
+              "id": "casco",
+              "art": "casco",
+              "x": 250,
+              "y": 262,
+              "height": 260,
+              "loops": [
+                {"prop": "y", "amount": 9, "period": 3.3},
+                {"prop": "rotate", "amount": 1.5, "period": 4.4}
+              ]
+            },
+            {"id": "fin", "text": "Fin", "x": 1090, "y": 130, "height": 170, "scale": 0, "rotate": -4}
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "speaker": "narrador",
+          "text": "Teseo siguió el hilo, una vuelta y otra vuelta, hasta encontrar la salida.",
+          "moves": [
+            {"target": "teseo", "at": 0, "for": 0.253, "ease": "linear", "y": 71},
+            {"target": "teseo", "at": 0.253, "for": 2.043, "ease": "linear", "x": 306, "face": "left"},
+            {"target": "teseo", "at": 2.296, "for": 1.277, "ease": "linear", "y": 318},
+            {"target": "teseo", "at": 3.573, "for": 0.512, "ease": "linear", "x": 207, "face": "left"},
+            {"target": "teseo", "at": 4.085, "for": 0.259, "ease": "linear", "y": 268},
+            {"target": "teseo", "at": 4.344, "for": 0.253, "ease": "linear", "x": 256, "face": "right"},
+            {"target": "teseo", "at": 4.597, "for": 0.253, "ease": "linear", "y": 219},
+            {"target": "teseo", "at": 4.85, "for": 0.507, "ease": "linear", "x": 158, "face": "left"},
+            {"target": "teseo", "at": 5.357, "for": 0.765, "ease": "linear", "y": 367},
+            {"target": "teseo", "at": 6.122, "for": 0.512, "ease": "linear", "x": 59, "face": "left"},
+            {"target": "teseo", "at": 6.634, "for": 0.765, "ease": "linear", "y": 219},
+            {"target": "teseo", "at": 7.399, "for": 0.4, "ease": "linear", "x": 7, "opacity": 0, "face": "left"}
+          ]
+        },
+        {
+          "speaker": "ariadna",
+          "text": "¡Lo lograste!",
+          "seconds": 2.2,
+          "show": ["abrazo"],
+          "bubble": {"panel": "abrazo", "x": 215, "y": 130, "width": 360, "shift": 40},
+          "moves": [
+            {"target": "ariadna2", "act": "jump", "at": 0.3, "for": 0.6, "amount": 30},
+            {"target": "ariadna2", "act": "jump", "at": 1.0, "for": 0.6, "amount": 30}
+          ]
+        },
+        {
+          "speaker": "teseo",
+          "text": "Lo logramos juntos. Tu idea me salvó.",
+          "bubble": {"panel": "abrazo", "x": 520, "y": 160, "width": 470, "shift": 0},
+          "moves": [
+            {"target": "teseo2", "act": "walk", "for": 1.2, "x": 440},
+            {"target": "ariadna2", "act": "walk", "for": 1.2, "x": 312}
+          ]
+        },
+        {
+          "speaker": "narrador",
+          "text": "Y al amanecer, los dos se fueron navegando por el mar azul.",
+          "show": ["alba"],
+          "moves": [
+            {"target": "corazon", "act": "pop", "for": 0.5},
+            {
+              "target": ["barco", "ariadna3", "teseo3", "casco"],
+              "for": 6,
+              "dx": 330,
+              "ease": "out"
+            },
+            {"target": "ariadna3", "act": "wave", "at": 1.2, "for": 2.6}
+          ]
+        },
+        {
+          "speaker": "narrador",
+          "text": "Y colorín colorado, este cuento se ha acabado.",
+          "moves": [
+            {"target": "fin", "act": "pop", "at": 1.8, "for": 0.6}
+          ]
+        }
+      ]
+    }
+  ]
+}

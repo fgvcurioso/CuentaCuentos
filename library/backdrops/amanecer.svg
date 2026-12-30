@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" stroke-linejoin="round" stroke-linecap="round">
+<g id="cielo" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<rect width="1600" height="900" fill="#F7A072"/><rect y="250" width="1600" height="160" fill="#FBC27A"/><rect y="380" width="1600" height="140" fill="#FDE3A0"/><circle cx="1240" cy="430" r="120" fill="#FFF3C4" opacity=".35"/><circle cx="1240" cy="430" r="84" fill="#FFF3C4"/>
+</g>
+<g id="nubes" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path transform="translate(180 130) scale(1.5)" d="M0 60 C-40 56 -36 10 6 14 C16 -26 76 -30 90 4 C126 -16 166 14 146 44 C160 62 140 62 130 60 Z" fill="#FFDCC0"/><path transform="translate(860 90) scale(1.1)" d="M0 60 C-40 56 -36 10 6 14 C16 -26 76 -30 90 4 C126 -16 166 14 146 44 C160 62 140 62 130 60 Z" fill="#FFDCC0"/><path transform="translate(1360 250) scale(1.2)" d="M0 60 C-40 56 -36 10 6 14 C16 -26 76 -30 90 4 C126 -16 166 14 146 44 C160 62 140 62 130 60 Z" fill="#FFDCC0"/>
+</g>
+<g id="olas1" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M-100 520 q40 -24 80 0 t80 0 q40 -24 80 0 t80 0 q40 -24 80 0 t80 0 q40 -24 80 0 t80 0 q40 -24 80 0 t80 0 q40 -24 80 0 t80 0 q40 -24 80 0 t80 0 q40 -24 80 0 t80 0 q40 -24 80 0 t80 0 q40 -24 80 0 t80 0 q40 -24 80 0 t80 0 q40 -24 80 0 t80 0 V900 H-100 Z" transform="translate(0 0)" fill="#5E8FC0"/>
+</g>
+<g id="lejos" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M60 590 C130 520 210 540 260 496 C330 480 420 520 500 590 Z" fill="#8A5C86"/>
+</g>
+<g id="olas2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M-100 640 q40 -32 80 0 t80 0 q40 -32 80 0 t80 0 q40 -32 80 0 t80 0 q40 -32 80 0 t80 0 q40 -32 80 0 t80 0 q40 -32 80 0 t80 0 q40 -32 80 0 t80 0 q40 -32 80 0 t80 0 q40 -32 80 0 t80 0 q40 -32 80 0 t80 0 q40 -32 80 0 t80 0 q40 -32 80 0 t80 0 V900 H-100 Z" transform="translate(-40 0)" fill="#3F6FA8"/>
+</g>
+<g id="olas3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M-100 770 q40 -40 80 0 t80 0 q40 -40 80 0 t80 0 q40 -40 80 0 t80 0 q40 -40 80 0 t80 0 q40 -40 80 0 t80 0 q40 -40 80 0 t80 0 q40 -40 80 0 t80 0 q40 -40 80 0 t80 0 q40 -40 80 0 t80 0 q40 -40 80 0 t80 0 q40 -40 80 0 t80 0 q40 -40 80 0 t80 0 V900 H-100 Z" transform="translate(-10 0)" fill="#2B4F86"/>
+</g>
+</svg>

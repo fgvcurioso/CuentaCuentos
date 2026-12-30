@@ -1,0 +1,96 @@
+{
+  "anchor": [
+    200,
+    578
+  ],
+  "parts": {
+    "cape": {
+      "pivot": [
+        200,
+        270
+      ],
+      "parent": "body"
+    },
+    "armB": {
+      "pivot": [
+        246,
+        294
+      ],
+      "parent": "body"
+    },
+    "legB": {
+      "pivot": [
+        226,
+        430
+      ]
+    },
+    "legF": {
+      "pivot": [
+        176,
+        430
+      ]
+    },
+    "body": {
+      "pivot": [
+        200,
+        470
+      ]
+    },
+    "head": {
+      "pivot": [
+        204,
+        250
+      ],
+      "parent": "body"
+    },
+    "eyes": {
+      "pivot": [
+        234,
+        178
+      ],
+      "parent": "head"
+    },
+    "armF": {
+      "pivot": [
+        152,
+        296
+      ],
+      "parent": "body"
+    },
+    "espada": {
+      "pivot": [
+        126,
+        398
+      ],
+      "parent": "armF"
+    }
+  },
+  "loops": [
+    {
+      "part": "body",
+      "prop": "scaleY",
+      "amount": 0.012,
+      "period": 3
+    },
+    {
+      "part": "head",
+      "prop": "rotate",
+      "amount": 1.6,
+      "period": 4
+    },
+    {
+      "part": "eyes",
+      "prop": "scaleY",
+      "amount": 0.92,
+      "period": 4.2,
+      "phase": 0.2,
+      "wave": "blink"
+    },
+    {
+      "part": "cape",
+      "prop": "rotate",
+      "amount": 2.5,
+      "period": 3.4
+    }
+  ]
+}
